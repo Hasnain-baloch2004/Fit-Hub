@@ -1,15 +1,24 @@
 import {
+  Activity,
+  Bot,
   Building2,
   CalendarDays,
+  Camera,
+  ChartLine,
+  ClipboardCheck,
   ClipboardList,
   Crown,
+  Dumbbell,
   LayoutDashboard,
   Package,
   Receipt,
+  Salad,
   ShoppingBag,
+  Sparkles,
   Store,
   Tag,
   UserRound,
+  UserRoundCog,
   Users,
 } from 'lucide-react';
 
@@ -19,6 +28,7 @@ export const PUBLIC_NAV = [
   { to: '/trainers', label: 'Trainers', icon: UserRound, description: 'Book certified coaches' },
   { to: '/shop', label: 'Shop', icon: ShoppingBag, description: 'Supplements & gear' },
   { to: '/membership', label: 'Membership', icon: Crown, description: 'One plan, every gym' },
+  { to: '/coach', label: 'AI Coach', icon: Sparkles, description: 'Smart nutrition & training help' },
 ];
 
 /** Where each role lands after logging in. */
@@ -76,6 +86,16 @@ export const DASHBOARD_NAV = {
     { to: '/account/orders', label: 'My orders', icon: ShoppingBag },
     { to: '/account/membership', label: 'Membership', icon: Crown },
     { to: '/account/profile', label: 'Profile', icon: UserRound },
+    { section: 'AI Coach' },
+    { to: '/account/coach', label: 'Coach overview', icon: Sparkles, end: true },
+    { to: '/account/coach/chat', label: 'Coach chat', icon: Bot },
+    { to: '/account/coach/nutrition', label: 'Nutrition tracker', icon: Camera },
+    { to: '/account/coach/diet', label: 'Diet planner', icon: Salad },
+    { to: '/account/coach/workouts', label: 'Workout planner', icon: Dumbbell },
+    { to: '/account/coach/progress', label: 'Body progress', icon: ChartLine },
+    { to: '/account/coach/checkins', label: 'Daily check-in', icon: ClipboardCheck, badge: 'checkin' },
+    { to: '/account/coach/reports', label: 'Weekly report', icon: ClipboardList },
+    { to: '/account/coach/profile', label: 'Fitness profile', icon: UserRoundCog },
   ],
   trainer: [
     { to: '/trainer', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -99,6 +119,7 @@ export const DASHBOARD_NAV = {
     { to: '/admin/gyms', label: 'Gyms', icon: Building2 },
     { to: '/admin/plans', label: 'Plans', icon: Crown },
     { to: '/admin/coupons', label: 'Coupons', icon: Tag },
+    { to: '/admin/ai', label: 'AI monitoring', icon: Activity },
     { to: '/admin/profile', label: 'Profile', icon: UserRound },
   ],
 };

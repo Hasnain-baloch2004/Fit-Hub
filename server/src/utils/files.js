@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const UPLOADS_DIR = path.resolve(__dirname, '../../uploads');
 export const IMAGES_DIR = path.join(UPLOADS_DIR, 'images');
 export const RECEIPTS_DIR = path.join(UPLOADS_DIR, 'receipts');
+export const PROGRESS_DIR = path.join(UPLOADS_DIR, 'progress'); // private AI body-progress photos
 
 /** Public URL path for an uploaded image file (stored on documents). */
 export const imageUrl = (filename) => `/uploads/images/${filename}`;
@@ -22,4 +23,5 @@ export async function removeImage(url) {
 export async function ensureUploadDirs() {
   await fs.mkdir(IMAGES_DIR, { recursive: true });
   await fs.mkdir(RECEIPTS_DIR, { recursive: true });
+  await fs.mkdir(PROGRESS_DIR, { recursive: true });
 }

@@ -1,6 +1,6 @@
 import { ChevronDown, LayoutDashboard, LogOut, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
 import { ROLE_HOME, ROLE_LABELS } from '../../lib/constants';
 import { Avatar } from '../ui/Media';
@@ -8,7 +8,6 @@ import { Avatar } from '../ui/Media';
 /** Avatar button with a dropdown: dashboard, profile, log out. */
 export function UserMenu() {
   const { user, profile, logout } = useAuth();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -28,10 +27,9 @@ export function UserMenu() {
   }, [open]);
 
   const home = ROLE_HOME[user.role];
-  const handleLogout = async () => {
+  const handleLogout = () => {
     setOpen(false);
-    await logout();
-    navigate('/');
+    logout(); // reloads the app on the home page
   };
 
   const itemClass =

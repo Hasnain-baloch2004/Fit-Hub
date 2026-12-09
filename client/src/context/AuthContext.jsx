@@ -32,10 +32,14 @@ export function AuthProvider({ children }) {
   const updateSession = (changes) =>
     queryClient.setQueryData(SESSION_KEY, (session) => (session ? { ...session, ...changes } : session));
 
+  /**
+   * Ends the session and reloads the app on the home page. A full reload is
+   * deliberate: it guarantees nothing from the previous user (cached orders,
+   * membership, AI data, UI state) survives in memory for the next person.
+   */
   const logout = async () => {
     await authService.logout().catch(() => {});
-    queryClient.clear(); // drop every cached response that belonged to this user
-    setSession(null);
+    window.location.assign('/');
   };
 
   const value = {

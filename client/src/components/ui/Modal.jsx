@@ -13,6 +13,7 @@ const SIZES = {
  * Accessible modal built on the native <dialog> element
  * (focus trapping and Escape-to-close come for free).
  * Content is only rendered while open, so forms inside reset on every open.
+ * Add `data-autofocus` to the element that should receive focus when it opens.
  */
 export function Modal({ open, onClose, title, description, size = 'md', children }) {
   const dialogRef = useRef(null);
@@ -21,7 +22,10 @@ export function Modal({ open, onClose, title, description, size = 'md', children
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector('[data-autofocus]')?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 

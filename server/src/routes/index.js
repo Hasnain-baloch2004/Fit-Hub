@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import adminRoutes from './admin.routes.js';
+import aiRoutes from './ai.routes.js';
 import authRoutes from './auth.routes.js';
 import bookingRoutes from './booking.routes.js';
 import couponRoutes from './coupon.routes.js';
@@ -26,5 +27,6 @@ router.use('/orders', orderRoutes);
 router.use('/coupons', couponRoutes);
 router.use('/bookings', bookingRoutes);
 router.use('/admin', adminRoutes);
+router.use('/ai', aiRoutes);
 
 export default router;

@@ -7,8 +7,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
+import { AIConversation } from '../models/AIConversation.js';
+import { AIUsageLog } from '../models/AIUsageLog.js';
+import { BodyProgress } from '../models/BodyProgress.js';
 import { Booking } from '../models/Booking.js';
 import { Coupon } from '../models/Coupon.js';
+import { DailyCheckin } from '../models/DailyCheckin.js';
+import { DietPlan } from '../models/DietPlan.js';
+import { FitnessProfile } from '../models/FitnessProfile.js';
+import { FoodLog } from '../models/FoodLog.js';
 import { Gym } from '../models/Gym.js';
 import { Order } from '../models/Order.js';
 import { Plan } from '../models/Plan.js';
@@ -18,7 +25,8 @@ import { Seller } from '../models/Seller.js';
 import { Subscription } from '../models/Subscription.js';
 import { Trainer } from '../models/Trainer.js';
 import { User } from '../models/User.js';
-import { IMAGES_DIR, RECEIPTS_DIR, ensureUploadDirs, imageUrl } from '../utils/files.js';
+import { WorkoutPlan } from '../models/WorkoutPlan.js';
+import { IMAGES_DIR, PROGRESS_DIR, RECEIPTS_DIR, ensureUploadDirs, imageUrl } from '../utils/files.js';
 import * as data from './data.js';
 
 const ASSETS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets');
@@ -32,12 +40,17 @@ const daysFromNow = (days, hour = 18) => {
 const PASSWORDS = { admin: 'admin123', trainer: 'trainer123', seller: 'seller123', customer: 'customer123' };
 
 async function resetDatabase() {
-  const models = [User, Gym, Trainer, Seller, Product, Plan, Subscription, Order, Booking, Review, Coupon];
+  const models = [
+    User, Gym, Trainer, Seller, Product, Plan, Subscription, Order, Booking, Review, Coupon,
+    // AI Fitness Coach
+    FitnessProfile, DietPlan, WorkoutPlan, FoodLog, BodyProgress, AIConversation, DailyCheckin, AIUsageLog,
+  ];
   await Promise.all(models.map((model) => model.deleteMany({})));
   await Promise.all(models.map((model) => model.syncIndexes()));
 
   await fs.rm(IMAGES_DIR, { recursive: true, force: true });
   await fs.rm(RECEIPTS_DIR, { recursive: true, force: true });
+  await fs.rm(PROGRESS_DIR, { recursive: true, force: true });
   await ensureUploadDirs();
 }
 
@@ -120,6 +133,13 @@ async function seed() {
       paymentMethod: 'bank', transactionId: 'HBL-30017788', receipt,
     },
   ]);
+
+  // AI Coach: a ready-made fitness profile so the demo member can use every AI feature immediately.
+  await FitnessProfile.create({
+    user: ayesha._id, sex: 'female', age: 27, heightCm: 163, weightKg: 66, targetWeightKg: 60, goal: 'lose_weight',
+    activityLevel: 'moderate', experience: 'beginner', workoutDaysPerWeek: 4, equipment: 'full_gym',
+    dietaryPreferences: ['halal', 'high protein'], allergies: ['peanuts'], healthLimitations: 'Mild lower back pain',
+  });
 
   // Orders
   const line = (product, quantity, status) => ({

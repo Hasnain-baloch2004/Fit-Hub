@@ -109,6 +109,23 @@ In development, the login page has one-click buttons for these accounts. Demo co
 - **Orders:** prices and stock always come from the database. Stock is reserved atomically and rolled back if anything fails, so it can never go negative. Each item has its own status, so multi-seller orders are fulfilled independently. Cancelled items go back into stock.
 - **Bookings:** a booking requires an active membership. The session must start at least 1 hour and at most 90 days ahead, and it can't overlap the trainer's other sessions. The session type must match what the trainer offers. Members can review a trainer once per completed session, and trainer ratings are computed from these real reviews.
 
+## AI Fitness Coach
+
+| Who | What they get |
+| --- | --- |
+| Everyone (`/coach`) | BMI, BMR, TDEE and calorie/macro calculator (pure maths, no AI) |
+| Logged-in non-members | General fitness Q&A chat (15 AI requests/day) |
+| Active members (`/account/coach`) | Personal coach chat with saved conversations, fitness profile, 7-day diet planner, workout planner with completion tracking, food photo scanner (USDA-matched), calorie/macro/water tracker, private progress photos with AI observations, daily check-ins and weekly reports (100 AI requests/day) |
+
+- **Membership is checked on the server** for every premium request (`Subscription.findCurrent`); the UI only mirrors it.
+- **Providers:** Gemini → Groq → OpenRouter, with per-model fallback, Gemini key rotation (`GEMINI_API_KEY` can list several keys; a key that hits its limit rests for the time Google asks for, and the next key is used), timeouts, retries, a circuit breaker and usage logging (`AIUsageLog`). Image requests only go to vision models. OpenRouter only uses `:free` models unless `OPENROUTER_ALLOW_PAID=true`, and has a daily cap. Admins see provider health at `/admin/ai`.
+- **Safety:** fitness-only topic guard, prompt-injection filtering, user data passed to the model as data (never instructions), no diagnoses or medication advice, no body-fat estimates from photos.
+- **Nutrition data:** USDA FoodData Central (search and photo matching) and Open Food Facts (barcodes). Photo-based values are always labelled as estimates.
+- **Privacy:** food photos are analysed in memory and never stored; progress photos are private (owner-only endpoint) and deleted with their record. Every AI record is scoped to the logged-in user.
+- A background job creates one daily check-in per active member (no duplicates).
+
+Set the AI keys in `server/.env` (see `.env.example`). Without them the rest of the app works normally and AI features report that the coach is unavailable.
+
 ## API overview
 
 All endpoints live under `/api`. Errors are returned as `{ message, errors? }`, where `errors` maps field names to messages.

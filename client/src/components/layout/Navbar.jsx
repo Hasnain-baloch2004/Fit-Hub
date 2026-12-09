@@ -61,7 +61,9 @@ export function Navbar() {
   const canShop = !user || user.role === 'customer';
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

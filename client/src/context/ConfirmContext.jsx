@@ -35,7 +35,7 @@ export function ConfirmProvider({ children }) {
           <Button variant="secondary" onClick={() => close(false)}>
             {options?.cancelLabel ?? 'Cancel'}
           </Button>
-          <Button variant={options?.tone === 'danger' ? 'danger' : 'dark'} onClick={() => close(true)} autoFocus>
+          <Button variant={options?.tone === 'danger' ? 'danger' : 'dark'} onClick={() => close(true)} data-autofocus>
             {options?.confirmLabel ?? 'Confirm'}
           </Button>
         </div>

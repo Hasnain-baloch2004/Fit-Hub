@@ -6,8 +6,11 @@ export const formatPKR = (amount) => `PKR ${Math.round(amount ?? 0).toLocaleStri
 export const formatCompact = (value) =>
   new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(value ?? 0);
 
+/** "YYYY-MM-DD" day keys are calendar dates: parse them as local midnight, not UTC (which can shift the day). */
+const toDate = (date) => (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00`) : new Date(date));
+
 export const formatDate = (date) =>
-  date ? new Date(date).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  date ? toDate(date).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
 export const formatDateTime = (date) =>
   new Date(date).toLocaleString(LOCALE, {

@@ -2,28 +2,26 @@ import { useQuery } from '@tanstack/react-query';
 import { clsx } from 'clsx';
 import { ArrowLeft, LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
+import { useAIStatus } from '../../hooks/useAIStatus';
 import { DASHBOARD_NAV, ROLE_LABELS } from '../../lib/constants';
 import { adminService } from '../../services/admin.service';
 import { Avatar } from '../ui/Media';
 import { Logo } from './Logo';
 
-/** Pending-approval counts shown as badges in the admin sidebar. */
-function usePendingCounts(enabled) {
-  const { data } = useQuery({ queryKey: ['admin', 'stats'], queryFn: adminService.stats, enabled });
-  return data?.pending ?? {};
+/** Counts shown as sidebar badges: admin approvals, or a member's due check-in. */
+function useBadgeCounts(role) {
+  const { data } = useQuery({ queryKey: ['admin', 'stats'], queryFn: adminService.stats, enabled: role === 'admin' });
+  const { data: aiStatus } = useAIStatus();
+  if (role === 'admin') return data?.pending ?? {};
+  return { checkin: aiStatus?.checkinDue ? 1 : 0 };
 }
 
 function SidebarContent({ onNavigate }) {
   const { user, profile, logout } = useAuth();
-  const navigate = useNavigate();
-  const pending = usePendingCounts(user.role === 'admin');
+  const pending = useBadgeCounts(user.role);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/');
-  };
 
   return (
     <div className="flex h-full flex-col">
@@ -35,7 +33,12 @@ function SidebarContent({ onNavigate }) {
       </p>
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Dashboard">
-        {DASHBOARD_NAV[user.role].map(({ to, label, icon: Icon, end, badge }) => (
+        {DASHBOARD_NAV[user.role].map(({ to, label, icon: Icon, end, badge, section }) =>
+          section ? (
+            <p key={section} className="px-3 pt-5 pb-2 text-[11px] font-semibold tracking-[0.18em] text-brand-400 uppercase">
+              {section}
+            </p>
+          ) : (
           <NavLink
             key={to}
             to={to}
@@ -56,7 +59,8 @@ function SidebarContent({ onNavigate }) {
               </span>
             )}
           </NavLink>
-        ))}
+          ),
+        )}
       </nav>
 
       <div className="space-y-1 border-t border-white/10 p-3">
@@ -74,7 +78,7 @@ function SidebarContent({ onNavigate }) {
           </div>
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={logout}
             className="flex size-9 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-white/10 hover:text-white"
             aria-label="Log out"
             title="Log out"
@@ -91,7 +95,9 @@ export function DashboardLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { pathname } = useLocation();
 
-  useEffect(() => setDrawerOpen(false), [pathname]);
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [pathname]);
 
   return (
     <div className="min-h-dvh bg-ink-50">
