@@ -8,8 +8,8 @@ export function Pagination({ page, pages, onChange }) {
       <Button variant="secondary" size="sm" icon={ChevronLeft} disabled={page <= 1} onClick={() => onChange(page - 1)}>
         Previous
       </Button>
-      <span className="text-sm text-ink-600">
-        Page <span className="font-semibold text-ink-900">{page}</span> of {pages}
+      <span className="text-sm text-fg-soft">
+        Page <span className="font-semibold text-fg">{page}</span> of {pages}
       </span>
       <Button variant="secondary" size="sm" iconRight={ChevronRight} disabled={page >= pages} onClick={() => onChange(page + 1)}>
         Next

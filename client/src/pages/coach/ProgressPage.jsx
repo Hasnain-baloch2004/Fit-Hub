@@ -48,7 +48,7 @@ function NewEntryForm({ onDone }) {
         <Input label="Weight (kg)" type="number" step="0.1" {...form.register('weightKg')} />
       </div>
       <div>
-        <p className="mb-2 text-sm font-medium text-ink-800">Measurements (cm, optional)</p>
+        <p className="mb-2 text-sm font-medium text-fg-soft">Measurements (cm, optional)</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {MEASUREMENTS.map(([key, label]) => (
             <Input key={key} aria-label={label} placeholder={label} type="number" step="0.1" {...form.register(key)} />
@@ -67,25 +67,25 @@ function NewEntryForm({ onDone }) {
 
 function Analysis({ analysis }) {
   return (
-    <div className="space-y-3 rounded-xl bg-ink-50 p-4 text-sm">
-      <p className="flex items-center gap-1.5 font-semibold text-ink-950">
-        <Sparkles className="size-4 text-brand-600" aria-hidden="true" /> AI observations
+    <div className="space-y-3 rounded-xl bg-surface-2 p-4 text-sm">
+      <p className="flex items-center gap-1.5 font-semibold text-fg">
+        <Sparkles className="size-4 text-brand-400" aria-hidden="true" /> AI observations
       </p>
-      <ul className="list-disc space-y-1 pl-5 text-ink-700">
+      <ul className="list-disc space-y-1 pl-5 text-fg-soft">
         {analysis.observations.map((o) => (
           <li key={o}>{o}</li>
         ))}
       </ul>
       {analysis.comparison && (
-        <p className="text-ink-700">
-          <span className="font-medium text-ink-900">Compared with last photo: </span>
+        <p className="text-fg-soft">
+          <span className="font-medium text-fg">Compared with last photo: </span>
           {analysis.comparison}
         </p>
       )}
       {analysis.recommendations.length > 0 && (
         <>
-          <p className="font-medium text-ink-900">Next steps</p>
-          <ul className="list-disc space-y-1 pl-5 text-ink-700">
+          <p className="font-medium text-fg">Next steps</p>
+          <ul className="list-disc space-y-1 pl-5 text-fg-soft">
             {analysis.recommendations.map((r) => (
               <li key={r}>{r}</li>
             ))}
@@ -103,20 +103,20 @@ function EntryCard({ entry }) {
   const measurements = MEASUREMENTS.filter(([key]) => entry.measurements?.[key]).map(([key, label]) => `${label} ${entry.measurements[key]} cm`);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm">
+    <article className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
       <div className="grid gap-0 md:grid-cols-[220px_1fr]">
         {entry.hasPhoto ? (
           <img src={aiService.progressPhotoUrl(entry._id)} alt={`Progress photo from ${formatDate(entry.date)}`} className="h-64 w-full object-cover md:h-full" loading="lazy" />
         ) : (
-          <div className="flex h-32 items-center justify-center bg-ink-50 text-ink-400 md:h-full">
+          <div className="flex h-32 items-center justify-center bg-surface-2 text-ink-400 md:h-full">
             <ImageIcon className="size-8" aria-hidden="true" />
           </div>
         )}
         <div className="space-y-3 p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-semibold text-ink-950">{formatDate(entry.date)}</p>
-              <p className="text-sm text-ink-600">
+              <p className="font-semibold text-fg">{formatDate(entry.date)}</p>
+              <p className="text-sm text-fg-soft">
                 {entry.weightKg ? `${entry.weightKg} kg` : 'No weight'}
                 {measurements.length > 0 && ` · ${measurements.join(' · ')}`}
               </p>
@@ -132,7 +132,7 @@ function EntryCard({ entry }) {
               }}
             />
           </div>
-          {entry.notes && <p className="text-sm text-ink-600">“{entry.notes}”</p>}
+          {entry.notes && <p className="text-sm text-fg-soft">“{entry.notes}”</p>}
           {entry.analysis?.generatedAt ? (
             <Analysis analysis={entry.analysis} />
           ) : (
@@ -170,7 +170,7 @@ function Progress() {
           <EmptyState icon={ImageIcon} title="No progress entries yet" description="Log your weight, measurements and a photo to start tracking your transformation." />
         </Card>
       ) : (
-        <div className="space-y-4">
+        <div className="stagger space-y-4">
           {data.map((entry) => (
             <EntryCard key={entry._id} entry={entry} />
           ))}

@@ -4,12 +4,14 @@ import { Link } from 'react-router';
 
 const VARIANTS = {
   primary: 'bg-brand-400 text-ink-950 shadow-sm hover:bg-brand-300',
-  dark: 'bg-ink-900 text-white shadow-sm hover:bg-ink-700',
-  secondary: 'border border-ink-200 bg-white text-ink-800 shadow-sm hover:border-ink-300 hover:bg-ink-50',
-  ghost: 'text-ink-700 hover:bg-ink-100',
+  dark: 'bg-fg text-ink-950 shadow-sm hover:bg-white', // strong neutral button
+  'on-brand': 'bg-ink-950 text-white shadow-sm hover:bg-ink-800', // for lime backgrounds
+  'on-brand-soft': 'border border-ink-950/30 text-ink-950 hover:bg-ink-950/10',
+  secondary: 'border border-line-strong bg-surface-2 text-fg shadow-sm hover:border-brand-400/60 hover:bg-surface-3',
+  ghost: 'text-fg-soft hover:bg-surface-3',
   'ghost-dark': 'text-ink-200 hover:bg-white/10 hover:text-white', // ghost button on dark backgrounds
   danger: 'bg-red-600 text-white shadow-sm hover:bg-red-700',
-  'danger-ghost': 'text-red-600 hover:bg-red-50',
+  'danger-ghost': 'text-red-400 hover:bg-red-500/10',
   outline: 'border border-white/30 text-white hover:bg-white/10',
 };
 
@@ -20,7 +22,7 @@ const SIZES = {
 };
 
 const base =
-  'inline-flex items-center justify-center whitespace-nowrap rounded-lg font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex items-center justify-center whitespace-nowrap rounded-lg font-semibold transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100';
 
 /**
  * Renders a <button>, or a router <Link> when `to` is given.
@@ -75,7 +77,7 @@ export function IconButton({ icon: Icon, label, variant = 'ghost', size = 'md', 
       aria-label={label}
       title={label}
       className={clsx(
-        'inline-flex shrink-0 items-center justify-center rounded-lg transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex shrink-0 items-center justify-center rounded-lg transition-all duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],
         size === 'sm' ? 'size-9' : 'size-11',
         className,

@@ -14,11 +14,11 @@ function Progress({ steps }) {
 
   return (
     <div className="flex flex-col items-center py-8 text-center" role="status">
-      <span className="relative flex size-14 items-center justify-center rounded-2xl bg-ink-950 text-brand-400">
+      <span className="relative flex size-14 items-center justify-center rounded-2xl bg-brand-400/10 text-brand-400">
         <Sparkles className="size-6 animate-pulse" aria-hidden="true" />
       </span>
-      <p className="mt-4 font-semibold text-ink-950">{steps[index]}</p>
-      <p className="mt-1 text-sm text-ink-500">This usually takes 20–60 seconds.</p>
+      <p className="mt-4 font-semibold text-fg">{steps[index]}</p>
+      <p className="mt-1 text-sm text-muted">This usually takes 20–60 seconds.</p>
     </div>
   );
 }

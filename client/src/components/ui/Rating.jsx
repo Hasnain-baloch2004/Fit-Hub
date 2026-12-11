@@ -10,16 +10,16 @@ export function RatingStars({ value = 0, count, size = 'sm', showValue = true, c
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
-            className={clsx(iconSize, star <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'fill-ink-200 text-ink-200')}
+            className={clsx(iconSize, star <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'fill-surface-3 text-surface-3')}
           />
         ))}
       </span>
       <span className="sr-only">{`Rated ${value} out of 5`}</span>
       {showValue && (
-        <span className="text-sm text-ink-600">
+        <span className="text-sm text-fg-soft">
           {count ? (
             <>
-              <span className="font-semibold text-ink-900">{value.toFixed(1)}</span> ({count})
+              <span className="font-semibold text-fg">{value.toFixed(1)}</span> ({count})
             </>
           ) : (
             'New'
@@ -44,7 +44,7 @@ export function StarInput({ value, onChange }) {
           onClick={() => onChange(star)}
           className="rounded-md p-1 transition-transform hover:scale-110"
         >
-          <Star className={clsx('size-8', star <= value ? 'fill-amber-400 text-amber-400' : 'fill-ink-100 text-ink-300')} />
+          <Star className={clsx('size-8', star <= value ? 'fill-amber-400 text-amber-400' : 'fill-surface-3 text-line-strong')} />
         </button>
       ))}
     </div>

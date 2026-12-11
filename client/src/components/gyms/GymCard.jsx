@@ -9,19 +9,19 @@ export function GymCard({ gym }) {
   return (
     <Link
       to={`/gyms/${gym._id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm card-hover"
     >
-      <div className="relative">
-        <Media src={gym.image} alt={gym.name} icon={Building2} className="aspect-[16/10] w-full" />
+      <div className="relative overflow-hidden">
+        <Media src={gym.image} alt={gym.name} icon={Building2} className="aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-105" />
         <Badge tone="dark" icon={MapPin} className="absolute top-3 left-3">
           {gym.city}
         </Badge>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold text-ink-950 transition-colors group-hover:text-brand-700">{gym.name}</h3>
-        <p className="mt-1 line-clamp-2 text-sm text-ink-600">{gym.description}</p>
+        <h3 className="text-lg font-semibold text-fg transition-colors group-hover:text-brand-400">{gym.name}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-fg-soft">{gym.description}</p>
 
-        <ul className="mt-4 space-y-1.5 text-sm text-ink-600">
+        <ul className="mt-4 space-y-1.5 text-sm text-fg-soft">
           <li className="flex items-center gap-2">
             <MapPin className="size-4 shrink-0 text-ink-400" aria-hidden="true" />
             <span className="truncate">{gym.address}</span>

@@ -20,7 +20,7 @@ export async function getTodayCheckin(req, res) {
     checkin = await DailyCheckin.findOneAndUpdate(
       { user: req.user._id, date },
       { $set: { prompt }, $setOnInsert: { user: req.user._id, date } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
   }
   res.json({ checkin });
@@ -42,7 +42,7 @@ export async function submitCheckin(req, res) {
   const checkin = await DailyCheckin.findOneAndUpdate(
     { user: req.user._id, date },
     { $set: update, $setOnInsert: { user: req.user._id, date } },
-    { new: true, upsert: true, runValidators: true },
+    { returnDocument: 'after', upsert: true, runValidators: true },
   );
 
   try {

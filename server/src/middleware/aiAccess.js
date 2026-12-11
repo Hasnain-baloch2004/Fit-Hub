@@ -62,3 +62,13 @@ export const aiRateLimit = rateLimit({
   keyGenerator: (req) => (req.user ? `user:${req.user._id}` : `ip:${ipKeyGenerator(req.ip)}`),
   message: { message: 'Too many AI requests. Please wait a moment and try again.' },
 });
+
+/** Food database lookups don't use AI, but they do use our shared external API quota. */
+export const lookupRateLimit = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => `user:${req.user._id}`,
+  message: { message: 'Too many searches. Please wait a moment and try again.' },
+});

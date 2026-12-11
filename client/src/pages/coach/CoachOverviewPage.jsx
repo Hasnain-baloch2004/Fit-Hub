@@ -54,15 +54,15 @@ function TodayPlans({ workout, diet }) {
         {!workout ? (
           <EmptyState icon={Dumbbell} title="No workout plan yet" action={<Button to="/account/coach/workouts" size="sm">Create one</Button>} className="py-6" />
         ) : session?.isRest ? (
-          <p className="text-sm text-ink-600">Rest & recovery day — light walking and stretching are great.</p>
+          <p className="text-sm text-fg-soft">Rest & recovery day — light walking and stretching are great.</p>
         ) : (
           <>
-            <p className="font-semibold text-ink-950">{session?.focus}</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-ink-700">
+            <p className="font-semibold text-fg">{session?.focus}</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-fg-soft">
               {session?.exercises.map((exercise) => (
                 <li key={exercise._id} className="flex justify-between gap-3">
                   <span>{exercise.name}</span>
-                  <span className="text-ink-500 tabular-nums">
+                  <span className="text-muted tabular-nums">
                     {exercise.sets} × {exercise.reps}
                   </span>
                 </li>
@@ -79,10 +79,10 @@ function TodayPlans({ workout, diet }) {
             {meals.map((meal, index) => (
               <li key={index} className="flex justify-between gap-3">
                 <span>
-                  <span className="text-xs font-semibold text-ink-500 uppercase">{meal.type}</span>
-                  <span className="block text-ink-800">{meal.name}</span>
+                  <span className="text-xs font-semibold text-muted uppercase">{meal.type}</span>
+                  <span className="block text-fg-soft">{meal.name}</span>
                 </span>
-                <span className="shrink-0 text-ink-500 tabular-nums">{meal.calories} kcal</span>
+                <span className="shrink-0 text-muted tabular-nums">{meal.calories} kcal</span>
               </li>
             ))}
           </ul>
@@ -102,7 +102,7 @@ function Overview() {
   if (tracker.isLoading || workout.isLoading || diet.isLoading) return <PageLoader />;
 
   return (
-    <div className="space-y-6">
+    <div className="stagger space-y-6">
       {!status?.hasProfile && (
         <Alert tone="warning" icon={UserRoundCog} title="Complete your fitness profile" action={<Button to="/account/coach/profile" size="sm" variant="dark">Set up profile</Button>}>
           Your coach needs your goal, body details and preferences to personalise plans.
@@ -114,13 +114,13 @@ function Overview() {
         </Alert>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
         {ACTIONS.map(({ to, icon: Icon, label }) => (
-          <Link key={to} to={to} className="group flex items-center gap-3 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm transition-colors hover:border-ink-950">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-ink-950 text-brand-400">
+          <Link key={to} to={to} className="group flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm card-hover">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-400/10 text-brand-400">
               <Icon className="size-5" aria-hidden="true" />
             </span>
-            <span className="text-sm font-semibold text-ink-900">{label}</span>
+            <span className="text-sm font-semibold text-fg">{label}</span>
           </Link>
         ))}
       </div>
@@ -129,7 +129,7 @@ function Overview() {
       <TodayPlans workout={workout.data} diet={diet.data} />
 
       {status?.quota && (
-        <p className="flex items-center gap-1.5 text-xs text-ink-500">
+        <p className="flex items-center gap-1.5 text-xs text-muted">
           <Sparkles className="size-3.5" aria-hidden="true" />
           {user.name.split(' ')[0]}, you've used {status.quota.used} of {status.quota.limit} AI requests today.
         </p>

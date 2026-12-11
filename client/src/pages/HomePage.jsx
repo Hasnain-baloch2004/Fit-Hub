@@ -6,6 +6,7 @@ import { ProductCard } from '../components/products/ProductCard';
 import { TrainerCard } from '../components/trainers/TrainerCard';
 import { Button } from '../components/ui/Button';
 import { SectionHeading } from '../components/ui/PageHeader';
+import { Reveal } from '../components/ui/Reveal';
 import { gymService } from '../services/gym.service';
 import { productService } from '../services/product.service';
 import { trainerService } from '../services/trainer.service';
@@ -19,19 +20,23 @@ const STEPS = [
 function HowItWorks() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <SectionHeading eyebrow="How it works" title="Your fitness, simplified" align="center" />
+      <Reveal>
+        <SectionHeading eyebrow="How it works" title="Your fitness, simplified" align="center" />
+      </Reveal>
       <ol className="mt-12 grid gap-6 md:grid-cols-3">
         {STEPS.map((step, index) => (
-          <li key={step.title} className="relative rounded-2xl border border-ink-200 bg-white p-7 shadow-sm">
-            <span className="absolute top-6 right-7 font-display text-5xl font-bold text-ink-100" aria-hidden="true">
+          <Reveal as="li" key={step.title} delay={index * 120} className="flex">
+            <div className="group card-hover relative w-full rounded-2xl border border-line bg-surface p-7 shadow-sm">
+            <span className="absolute top-6 right-7 font-display text-5xl font-bold text-surface-3 transition-colors duration-300 group-hover:text-brand-400/30" aria-hidden="true">
               0{index + 1}
             </span>
-            <span className="flex size-12 items-center justify-center rounded-xl bg-ink-950 text-brand-400">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-400/10 text-brand-400 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-brand-400 group-hover:text-ink-950">
               <step.icon className="size-6" aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-ink-950">{step.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.text}</p>
-          </li>
+            <h3 className="mt-5 text-lg font-semibold text-fg">{step.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-fg-soft">{step.text}</p>
+            </div>
+          </Reveal>
         ))}
       </ol>
     </section>
@@ -42,13 +47,15 @@ function Showcase({ eyebrow, title, description, link, linkLabel, children, clas
   return (
     <section className={className}>
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow={eyebrow} title={title} description={description} />
           <Button to={link} variant="secondary" iconRight={ArrowRight}>
             {linkLabel}
           </Button>
-        </div>
-        <div className="mt-10">{children}</div>
+        </Reveal>
+        <Reveal delay={120} className="mt-10">
+          {children}
+        </Reveal>
       </div>
     </section>
   );
@@ -72,10 +79,11 @@ function JoinCta() {
     },
   ];
   return (
-    <section className="bg-ink-950">
+    <section className="border-t border-white/10 bg-ink-950">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-20 sm:px-6 md:grid-cols-2 lg:px-8">
-        {cards.map((card) => (
-          <div key={card.title} className="rounded-3xl border border-white/10 bg-white/3 p-8">
+        {cards.map((card, index) => (
+          <Reveal key={card.title} delay={index * 150} className="flex">
+          <div className="card-hover w-full rounded-3xl border border-white/10 bg-white/3 p-8">
             <card.icon className="size-8 text-brand-400" aria-hidden="true" />
             <h2 className="mt-5 font-display text-4xl font-bold text-white uppercase">{card.title}</h2>
             <p className="mt-3 max-w-md text-ink-300">{card.text}</p>
@@ -83,6 +91,7 @@ function JoinCta() {
               {card.label}
             </Button>
           </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -106,14 +115,14 @@ export default function HomePage() {
       <HowItWorks />
 
       <Showcase
-        className="bg-white"
+        className="border-y border-line bg-section"
         eyebrow="Partner gyms"
         title="Where you'll train"
         description="Modern facilities in every major city — all included in your membership."
         link="/gyms"
         linkLabel="All gyms"
       >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gyms.data?.slice(0, 3).map((gym) => <GymCard key={gym._id} gym={gym} />)}
         </div>
       </Showcase>
@@ -125,42 +134,42 @@ export default function HomePage() {
         link="/trainers"
         linkLabel="All trainers"
       >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {trainers.data?.slice(0, 4).map((trainer) => <TrainerCard key={trainer._id} trainer={trainer} />)}
         </div>
       </Showcase>
 
       <Showcase
-        className="bg-white"
+        className="border-y border-line bg-section"
         eyebrow="FitHub shop"
         title="Fuel your training"
         description="Supplements, equipment and accessories from verified sellers. Cash on delivery."
         link="/shop"
         linkLabel="Visit the shop"
       >
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="stagger grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {products.data?.products.map((product) => <ProductCard key={product._id} product={product} />)}
         </div>
       </Showcase>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-400 px-8 py-14 sm:px-14">
-          <Dumbbell className="absolute -right-6 -bottom-10 size-64 -rotate-12 text-brand-500/40" aria-hidden="true" />
+        <Reveal className="relative overflow-hidden rounded-3xl bg-brand-400 px-8 py-14 sm:px-14">
+          <Dumbbell className="absolute -right-6 -bottom-10 size-64 -rotate-12 animate-float text-brand-600/40" aria-hidden="true" />
           <div className="relative max-w-xl">
             <h2 className="font-display text-5xl font-bold text-ink-950 uppercase">Ready to start?</h2>
             <p className="mt-3 text-lg text-ink-800">
               Join FitHub today: one membership for every partner gym, plus expert coaching whenever you need it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button to="/membership" variant="dark" size="lg" iconRight={ArrowRight}>
+              <Button to="/membership" variant="on-brand" size="lg" iconRight={ArrowRight}>
                 Choose your plan
               </Button>
-              <Button to="/register/customer" variant="secondary" size="lg" icon={BadgeCheck}>
+              <Button to="/register/customer" variant="on-brand-soft" size="lg" icon={BadgeCheck}>
                 Create free account
               </Button>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <JoinCta />

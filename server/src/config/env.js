@@ -4,8 +4,13 @@ dotenv.config({ quiet: true });
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-if (isProduction && !process.env.JWT_SECRET) {
-  throw new Error('JWT_SECRET must be set in production');
+// "Today" (check-ins, food logs, daily limits) follows this time zone, wherever the server is hosted.
+process.env.TZ = process.env.APP_TIMEZONE || 'Asia/Karachi';
+
+const PLACEHOLDER_SECRET = 'replace-with-a-long-random-string';
+
+if (isProduction && (!process.env.JWT_SECRET || process.env.JWT_SECRET === PLACEHOLDER_SECRET)) {
+  throw new Error('JWT_SECRET must be set to your own long random string in production');
 }
 
 /** Central, typed access to environment variables (with sensible dev defaults). */

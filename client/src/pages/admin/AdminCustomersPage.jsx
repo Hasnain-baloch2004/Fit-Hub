@@ -19,7 +19,7 @@ import { adminService } from '../../services/admin.service';
 function Section({ title, children }) {
   return (
     <section>
-      <h3 className="mb-2 text-sm font-semibold text-ink-950">{title}</h3>
+      <h3 className="mb-2 text-sm font-semibold text-fg">{title}</h3>
       {children}
     </section>
   );
@@ -30,7 +30,7 @@ function CustomerDetails({ customerId }) {
   if (isLoading) return <PageLoader className="min-h-60" />;
 
   const { customer, subscriptions, orders, bookings } = data;
-  const empty = <p className="text-sm text-ink-500">None yet.</p>;
+  const empty = <p className="text-sm text-muted">None yet.</p>;
   const rowClass = 'flex items-center justify-between gap-3 py-2 text-sm';
 
   return (
@@ -38,11 +38,11 @@ function CustomerDetails({ customerId }) {
       <div className="flex items-center gap-4">
         <Avatar name={customer.name} size="lg" />
         <div>
-          <p className="text-lg font-semibold text-ink-950">{customer.name}</p>
-          <p className="text-sm text-ink-500">
+          <p className="text-lg font-semibold text-fg">{customer.name}</p>
+          <p className="text-sm text-muted">
             {customer.email} · {customer.phone}
           </p>
-          <p className="text-xs text-ink-500">Member since {formatDate(customer.createdAt)}</p>
+          <p className="text-xs text-muted">Member since {formatDate(customer.createdAt)}</p>
         </div>
       </div>
 
@@ -50,12 +50,12 @@ function CustomerDetails({ customerId }) {
         {subscriptions.length === 0
           ? empty
           : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {subscriptions.map((s) => (
                 <li key={s._id} className={rowClass}>
                   <span>
                     {s.planSnapshot.name} · {formatPKR(s.planSnapshot.price)}
-                    {s.endDate && <span className="text-ink-500"> · until {formatDate(s.endDate)}</span>}
+                    {s.endDate && <span className="text-muted"> · until {formatDate(s.endDate)}</span>}
                   </span>
                   <StatusBadge status={s.status === 'active' && !s.isCurrent ? 'expired' : s.status} />
                 </li>
@@ -68,7 +68,7 @@ function CustomerDetails({ customerId }) {
         {orders.length === 0
           ? empty
           : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {orders.map((o) => (
                 <li key={o._id} className={rowClass}>
                   <span>
@@ -88,7 +88,7 @@ function CustomerDetails({ customerId }) {
         {bookings.length === 0
           ? empty
           : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {bookings.map((b) => (
                 <li key={b._id} className={rowClass}>
                   <span>
@@ -173,8 +173,8 @@ export default function AdminCustomersPage() {
               {customers.map((customer) => (
                 <tr key={customer._id}>
                   <Td>
-                    <p className="font-medium text-ink-900">{customer.name}</p>
-                    <p className="text-xs text-ink-500">
+                    <p className="font-medium text-fg">{customer.name}</p>
+                    <p className="text-xs text-muted">
                       {customer.email} · {customer.phone}
                     </p>
                   </Td>
@@ -182,7 +182,7 @@ export default function AdminCustomersPage() {
                     {customer.membership ? (
                       <>
                         <Badge tone="success">{customer.membership.plan}</Badge>
-                        <p className="mt-1 text-xs text-ink-500">until {formatDate(customer.membership.endDate)}</p>
+                        <p className="mt-1 text-xs text-muted">until {formatDate(customer.membership.endDate)}</p>
                       </>
                     ) : (
                       <span className="text-ink-400">None</span>
@@ -190,7 +190,7 @@ export default function AdminCustomersPage() {
                   </Td>
                   <Td align="right" className="whitespace-nowrap">
                     {customer.orderCount}
-                    {customer.totalSpent > 0 && <p className="text-xs text-ink-500">{formatPKR(customer.totalSpent)}</p>}
+                    {customer.totalSpent > 0 && <p className="text-xs text-muted">{formatPKR(customer.totalSpent)}</p>}
                   </Td>
                   <Td align="right">{customer.bookingCount}</Td>
                   <Td className="whitespace-nowrap">{formatDate(customer.createdAt)}</Td>

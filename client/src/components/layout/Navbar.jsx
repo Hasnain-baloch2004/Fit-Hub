@@ -19,7 +19,7 @@ function CartButton() {
     <Link to="/cart" className={iconButton} aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}>
       <ShoppingCart className="size-4.5" aria-hidden="true" />
       {count > 0 && (
-        <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-400 px-1 text-[11px] font-bold text-ink-950 ring-2 ring-ink-950">
+        <span key={count} className="animate-pop absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-400 px-1 text-[11px] font-bold text-ink-950 ring-2 ring-ink-950">
           {count > 99 ? '99+' : count}
         </span>
       )}
@@ -30,15 +30,16 @@ function CartButton() {
 /** Centered pill of page links; the current page is highlighted in white. */
 function DesktopLinks() {
   return (
-    <div className="hidden items-center gap-1 rounded-xl bg-white/5 p-1 ring-1 ring-white/10 md:flex">
+    <div className="hidden items-center gap-1 rounded-xl bg-white/5 p-1 ring-1 ring-white/10 lg:flex">
       {PUBLIC_NAV.map((link) => (
         <NavLink
           key={link.to}
           to={link.to}
+          end={link.end}
           className={({ isActive }) =>
             clsx(
-              'rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150',
-              isActive ? 'bg-white text-ink-950 shadow-sm' : 'text-ink-300 hover:bg-white/5 hover:text-white',
+              'rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-all duration-200 xl:px-4',
+              isActive ? 'bg-brand-400 text-ink-950 shadow-sm' : 'text-ink-300 hover:bg-white/5 hover:text-white',
             )
           }
         >
@@ -78,7 +79,7 @@ export function Navbar() {
         <nav
           aria-label="Main"
           className={clsx(
-            'mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-2xl border bg-ink-950/90 pr-3 pl-4 backdrop-blur-xl transition-shadow duration-300 sm:pr-4 md:grid md:grid-cols-[1fr_auto_1fr]',
+            'mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-2xl border bg-ink-950/90 pr-3 pl-4 backdrop-blur-xl transition-shadow duration-300 sm:pr-4 lg:grid lg:grid-cols-[1fr_auto_1fr]',
             scrolled || menuOpen ? 'border-white/10 shadow-2xl shadow-ink-950/30' : 'border-white/5 shadow-lg shadow-ink-950/10',
           )}
         >
@@ -101,7 +102,7 @@ export function Navbar() {
             )}
             <button
               type="button"
-              className={clsx(iconButton, 'md:hidden')}
+              className={clsx(iconButton, 'lg:hidden')}
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"

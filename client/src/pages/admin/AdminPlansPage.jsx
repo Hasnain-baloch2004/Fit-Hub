@@ -70,7 +70,7 @@ export default function AdminPlansPage() {
               {data.map((plan) => (
                 <tr key={plan._id}>
                   <Td>
-                    <p className="flex items-center gap-2 font-medium text-ink-900">
+                    <p className="flex items-center gap-2 font-medium text-fg">
                       {plan.name}
                       {plan.isPopular && (
                         <Badge tone="brand" icon={Sparkles}>
@@ -78,10 +78,10 @@ export default function AdminPlansPage() {
                         </Badge>
                       )}
                     </p>
-                    <p className="text-xs text-ink-500">{plan.features.length} features</p>
+                    <p className="text-xs text-muted">{plan.features.length} features</p>
                   </Td>
                   <Td align="right">{plan.durationMonths} mo</Td>
-                  <Td align="right" className="font-medium text-ink-900">
+                  <Td align="right" className="font-medium text-fg">
                     {formatPKR(plan.price)}
                   </Td>
                   <Td align="right">{formatPKR(plan.price / plan.durationMonths)}</Td>

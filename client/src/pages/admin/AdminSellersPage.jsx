@@ -77,13 +77,13 @@ export default function AdminSellersPage() {
               {shown.map((seller) => (
                 <tr key={seller._id}>
                   <Td>
-                    <p className="font-medium text-ink-900">{seller.businessName}</p>
-                    <p className="max-w-64 truncate text-xs text-ink-500">{seller.businessAddress}</p>
-                    <p className="text-xs text-ink-500">{seller.businessPhone}</p>
+                    <p className="font-medium text-fg">{seller.businessName}</p>
+                    <p className="max-w-64 truncate text-xs text-muted">{seller.businessAddress}</p>
+                    <p className="text-xs text-muted">{seller.businessPhone}</p>
                   </Td>
                   <Td>
-                    <p className="text-ink-900">{seller.user?.name}</p>
-                    <p className="text-xs text-ink-500">{seller.user?.email}</p>
+                    <p className="text-fg">{seller.user?.name}</p>
+                    <p className="text-xs text-muted">{seller.user?.email}</p>
                   </Td>
                   <Td align="right">
                     {seller.productCount > 0 ? (

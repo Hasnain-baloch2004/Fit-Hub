@@ -21,8 +21,8 @@ export function PlanCard({ plan }) {
   return (
     <article
       className={clsx(
-        'relative flex flex-col rounded-3xl border p-7 shadow-sm',
-        featured ? 'border-ink-900 bg-ink-950 text-white shadow-xl lg:-my-4 lg:py-11' : 'border-ink-200 bg-white text-ink-900',
+        'card-hover relative flex flex-col rounded-3xl border p-7 shadow-sm',
+        featured ? 'border-brand-400 bg-ink-950 text-white shadow-xl shadow-brand-400/10 lg:-my-4 lg:py-11' : 'border-line bg-surface text-fg',
       )}
     >
       {featured && (
@@ -30,15 +30,15 @@ export function PlanCard({ plan }) {
           <Sparkles className="size-3.5" aria-hidden="true" /> Most popular
         </span>
       )}
-      <h3 className={clsx('font-display text-3xl font-bold uppercase', featured ? 'text-white' : 'text-ink-950')}>{plan.name}</h3>
-      <p className={clsx('mt-1 text-sm', featured ? 'text-ink-300' : 'text-ink-500')}>{plan.description}</p>
+      <h3 className={clsx('font-display text-3xl font-bold uppercase', featured ? 'text-white' : 'text-fg')}>{plan.name}</h3>
+      <p className={clsx('mt-1 text-sm', featured ? 'text-ink-300' : 'text-muted')}>{plan.description}</p>
 
       <p className="mt-6 flex items-baseline gap-1.5">
         <span className="text-4xl font-semibold tracking-tight">{formatPKR(plan.price)}</span>
-        <span className={featured ? 'text-ink-400' : 'text-ink-500'}>/ {duration}</span>
+        <span className={featured ? 'text-ink-400' : 'text-muted'}>/ {duration}</span>
       </p>
       {plan.durationMonths > 1 && (
-        <p className={clsx('mt-1 text-sm', featured ? 'text-brand-300' : 'text-brand-700')}>
+        <p className={clsx('mt-1 text-sm', featured ? 'text-brand-300' : 'text-brand-400')}>
           That's {formatPKR(perMonth)} per month
         </p>
       )}
@@ -49,12 +49,12 @@ export function PlanCard({ plan }) {
             <span
               className={clsx(
                 'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full',
-                featured ? 'bg-brand-400 text-ink-950' : 'bg-brand-100 text-brand-800',
+                featured ? 'bg-brand-400 text-ink-950' : 'bg-brand-400/15 text-brand-300',
               )}
             >
               <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
             </span>
-            <span className={featured ? 'text-ink-100' : 'text-ink-700'}>{feature}</span>
+            <span className={featured ? 'text-ink-100' : 'text-fg-soft'}>{feature}</span>
           </li>
         ))}
       </ul>
@@ -65,7 +65,7 @@ export function PlanCard({ plan }) {
             {cta.label}
           </Button>
         ) : (
-          <p className={clsx('text-center text-sm', featured ? 'text-ink-400' : 'text-ink-500')}>
+          <p className={clsx('text-center text-sm', featured ? 'text-ink-400' : 'text-muted')}>
             Memberships are available for member accounts
           </p>
         )}

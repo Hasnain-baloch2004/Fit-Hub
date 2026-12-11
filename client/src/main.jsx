@@ -30,7 +30,7 @@ createRoot(document.getElementById('root')).render(
         <CartProvider>
           <ConfirmProvider>
             <RouterProvider router={router} />
-            <Toaster position="bottom-right" richColors closeButton />
+            <Toaster position="bottom-right" theme="dark" richColors closeButton />
           </ConfirmProvider>
         </CartProvider>
       </AuthProvider>

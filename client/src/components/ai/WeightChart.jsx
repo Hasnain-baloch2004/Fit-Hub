@@ -12,7 +12,7 @@ const PAD = { top: 16, right: 56, bottom: 28, left: 40 };
  */
 export function WeightChart({ points }) {
   const [active, setActive] = useState(null);
-  if (points.length < 2) return <p className="py-8 text-center text-sm text-ink-500">Log your weight on at least two days to see a trend.</p>;
+  if (points.length < 2) return <p className="py-8 text-center text-sm text-muted">Log your weight on at least two days to see a trend.</p>;
 
   const values = points.map((p) => p.weightKg);
   const min = Math.floor(Math.min(...values) - 1);
@@ -36,35 +36,35 @@ export function WeightChart({ points }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Weight from ${points[0].weightKg} kg to ${last.weightKg} kg`} onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#e7e7e7" strokeWidth="1" />
-            <text x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" className="fill-ink-500 text-[11px] tabular-nums">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--color-line)" strokeWidth="1" />
+            <text x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" className="fill-muted text-[11px] tabular-nums">
               {Number.isInteger(t) ? t : t.toFixed(1)}
             </text>
           </g>
         ))}
-        <text x={x(0)} y={H - 6} className="fill-ink-500 text-[11px]">{formatDate(points[0].date)}</text>
-        <text x={x(points.length - 1)} y={H - 6} textAnchor="end" className="fill-ink-500 text-[11px]">{formatDate(last.date)}</text>
+        <text x={x(0)} y={H - 6} className="fill-muted text-[11px]">{formatDate(points[0].date)}</text>
+        <text x={x(points.length - 1)} y={H - 6} textAnchor="end" className="fill-muted text-[11px]">{formatDate(last.date)}</text>
 
         <path d={path} fill="none" stroke="var(--color-series-1)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx={x(points.length - 1)} cy={y(last.weightKg)} r="4" fill="var(--color-series-1)" stroke="white" strokeWidth="2" />
-        <text x={x(points.length - 1) + 10} y={y(last.weightKg)} dominantBaseline="middle" className="fill-ink-900 text-[12px] font-semibold">
+        <circle cx={x(points.length - 1)} cy={y(last.weightKg)} r="4" fill="var(--color-series-1)" stroke="var(--color-surface)" strokeWidth="2" />
+        <text x={x(points.length - 1) + 10} y={y(last.weightKg)} dominantBaseline="middle" className="fill-fg text-[12px] font-semibold">
           {last.weightKg} kg
         </text>
 
         {hovered && (
           <g>
-            <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} stroke="#c2c2c2" strokeWidth="1" />
-            <circle cx={x(active)} cy={y(hovered.weightKg)} r="4" fill="var(--color-series-1)" stroke="white" strokeWidth="2" />
+            <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} stroke="var(--color-line-strong)" strokeWidth="1" />
+            <circle cx={x(active)} cy={y(hovered.weightKg)} r="4" fill="var(--color-series-1)" stroke="var(--color-surface)" strokeWidth="2" />
           </g>
         )}
       </svg>
       {hovered && (
         <div
-          className="pointer-events-none absolute top-0 rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm shadow-lg"
+          className="pointer-events-none absolute top-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm shadow-lg"
           style={{ left: `${(x(active) / W) * 100}%`, transform: `translateX(${active > points.length / 2 ? '-110%' : '10%'})` }}
         >
-          <p className="font-semibold text-ink-950">{hovered.weightKg} kg</p>
-          <p className="text-xs text-ink-500">{formatDate(hovered.date)}</p>
+          <p className="font-semibold text-fg">{hovered.weightKg} kg</p>
+          <p className="text-xs text-muted">{formatDate(hovered.date)}</p>
         </div>
       )}
     </div>

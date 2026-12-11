@@ -108,6 +108,8 @@ export async function changePassword(req, res) {
     throw ApiError.badRequest('Current password is incorrect', { currentPassword: 'Incorrect password' });
   }
   user.password = req.body.newPassword;
+  user.passwordChangedAt = new Date();
   await user.save();
+  setAuthCookie(res, user._id); // keep this device logged in
   res.json({ message: 'Password updated' });
 }

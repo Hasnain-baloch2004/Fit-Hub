@@ -3,10 +3,16 @@ import { receiptPath } from '../middleware/upload.js';
 import { Plan } from '../models/Plan.js';
 import { Subscription } from '../models/Subscription.js';
 import { ApiError } from '../utils/ApiError.js';
+import { withLock } from '../utils/lock.js';
 
+/** Adds calendar months without spilling over: 31 Jan + 1 month is the end of February. */
 function addMonths(date, months) {
   const result = new Date(date);
+  const day = result.getDate();
+  result.setDate(1);
   result.setMonth(result.getMonth() + months);
+  const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+  result.setDate(Math.min(day, lastDay));
   return result;
 }
 
@@ -17,17 +23,18 @@ export async function createSubscription(req, res) {
   const plan = await Plan.findOne({ _id: req.body.plan, isActive: true });
   if (!plan) throw ApiError.notFound('This plan is no longer available');
 
-  if (await Subscription.exists({ user: req.user._id, status: 'pending' })) {
-    throw ApiError.conflict('You already have a membership request awaiting review');
-  }
-
-  const subscription = await Subscription.create({
-    user: req.user._id,
-    plan: plan._id,
-    planSnapshot: { name: plan.name, price: plan.price, durationMonths: plan.durationMonths },
-    paymentMethod: req.body.paymentMethod,
-    transactionId: req.body.transactionId,
-    receipt: req.file.filename,
+  const subscription = await withLock(`subscription:${req.user._id}`, async () => {
+    if (await Subscription.exists({ user: req.user._id, status: 'pending' })) {
+      throw ApiError.conflict('You already have a membership request awaiting review');
+    }
+    return Subscription.create({
+      user: req.user._id,
+      plan: plan._id,
+      planSnapshot: { name: plan.name, price: plan.price, durationMonths: plan.durationMonths },
+      paymentMethod: req.body.paymentMethod,
+      transactionId: req.body.transactionId,
+      receipt: req.file.filename,
+    });
   });
   res.status(201).json({ subscription });
 }

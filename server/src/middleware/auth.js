@@ -12,9 +12,11 @@ export async function loadUser(req, _res, next) {
   if (!token) return next();
 
   try {
-    const { id } = verifyToken(token);
+    const { id, iat } = verifyToken(token);
     const user = await User.findById(id);
-    if (user?.isActive) req.user = user;
+    // "iat" is in whole seconds, so compare at the same precision.
+    const changedAt = Math.floor((user?.passwordChangedAt?.getTime() ?? 0) / 1000);
+    if (user?.isActive && iat >= changedAt) req.user = user;
   } catch {
     // Invalid or expired token: treat the request as anonymous.
   }

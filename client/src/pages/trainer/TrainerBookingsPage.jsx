@@ -38,7 +38,7 @@ export default function TrainerBookingsPage() {
       {groups[tab].length === 0 ? (
         <EmptyState icon={CalendarDays} title="Nothing here" description="Bookings will show up in this list." />
       ) : (
-        <div className="space-y-4">
+        <div className="stagger space-y-4">
           {groups[tab].map((booking) => (
             <BookingCard
               key={booking._id}

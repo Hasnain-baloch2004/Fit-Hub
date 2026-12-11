@@ -15,26 +15,26 @@ function CartLine({ line }) {
   return (
     <li className="flex gap-4 py-5">
       <Link to={`/shop/${line.productId}`} className="shrink-0">
-        <Media src={line.image} alt={line.name} icon={Package} tone="light" className="size-24 rounded-xl border border-ink-100" iconClassName="size-8" />
+        <Media src={line.image} alt={line.name} icon={Package} tone="light" className="size-24 rounded-xl border border-line" iconClassName="size-8" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link to={`/shop/${line.productId}`} className="font-semibold text-ink-950 hover:text-brand-700">
+            <Link to={`/shop/${line.productId}`} className="font-semibold text-fg hover:text-brand-400">
               {line.name}
             </Link>
-            <p className="text-sm text-ink-500">{line.sellerName}</p>
+            <p className="text-sm text-muted">{line.sellerName}</p>
           </div>
-          <p className="shrink-0 font-semibold text-ink-950">{formatPKR(line.lineTotal)}</p>
+          <p className="shrink-0 font-semibold text-fg">{formatPKR(line.lineTotal)}</p>
         </div>
 
         {line.unavailable && (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-red-600">
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-red-400">
             <CircleAlert className="size-4" aria-hidden="true" /> No longer available — please remove it.
           </p>
         )}
         {line.tooMany && (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-amber-700">
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-amber-300">
             <CircleAlert className="size-4" aria-hidden="true" />
             {line.stock > 0 ? `Only ${line.stock} in stock — reduce the quantity.` : 'Out of stock — please remove it.'}
           </p>
@@ -49,7 +49,7 @@ function CartLine({ line }) {
                 onChange={(quantity) => updateQuantity(line.productId, quantity)}
               />
             )}
-            <span className="hidden text-sm text-ink-500 sm:inline">{formatPKR(line.price)} each</span>
+            <span className="hidden text-sm text-muted sm:inline">{formatPKR(line.price)} each</span>
           </div>
           <IconButton icon={Trash2} label={`Remove ${line.name}`} variant="danger-ghost" size="sm" onClick={() => removeItem(line.productId)} />
         </div>
@@ -80,13 +80,13 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink-950">Shopping cart</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-fg">Shopping cart</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-        <section className="rounded-2xl border border-ink-200 bg-white px-5 shadow-sm sm:px-6" aria-label="Cart items">
+        <section className="rounded-2xl border border-line bg-surface px-5 shadow-sm sm:px-6" aria-label="Cart items">
           {isLoading ? (
             <PageLoader className="min-h-60" label="Checking prices and stock…" />
           ) : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {lines.map((line) => (
                 <CartLine key={line.productId} line={line} />
               ))}
@@ -97,7 +97,7 @@ export default function CartPage() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <OrderSummary subtotal={subtotal}>
             {hasProblems && (
-              <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Fix the highlighted items to continue.</p>
+              <p className="mb-4 rounded-lg bg-amber-500/10 p-3 text-sm text-amber-300">Fix the highlighted items to continue.</p>
             )}
             <Button to={hasProblems || isLoading ? undefined : checkoutTarget} disabled={hasProblems || isLoading} size="lg" className="w-full">
               {user ? 'Proceed to checkout' : 'Log in to checkout'}

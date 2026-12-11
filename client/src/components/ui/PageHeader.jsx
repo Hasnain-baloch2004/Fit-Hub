@@ -5,8 +5,8 @@ export function PageHeader({ title, description, actions, className }) {
   return (
     <div className={clsx('mb-6 flex flex-wrap items-end justify-between gap-4', className)}>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink-950">{title}</h1>
-        {description && <p className="mt-1 text-sm text-ink-500">{description}</p>}
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
+        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -17,9 +17,9 @@ export function PageHeader({ title, description, actions, className }) {
 export function SectionHeading({ eyebrow, title, description, align = 'left', className, children }) {
   return (
     <div className={clsx(align === 'center' && 'mx-auto text-center', 'max-w-2xl', className)}>
-      {eyebrow && <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">{eyebrow}</p>}
-      <h2 className="font-display text-4xl font-bold tracking-tight text-ink-950 uppercase sm:text-5xl">{title}</h2>
-      {description && <p className="mt-3 text-base leading-relaxed text-ink-600">{description}</p>}
+      {eyebrow && <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-brand-400 uppercase">{eyebrow}</p>}
+      <h2 className="font-display text-4xl font-bold tracking-tight text-fg uppercase sm:text-5xl">{title}</h2>
+      {description && <p className="mt-3 text-base leading-relaxed text-fg-soft">{description}</p>}
       {children}
     </div>
   );
@@ -37,7 +37,7 @@ export function PageHero({ eyebrow, title, description, children }) {
         }}
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 lg:px-8">
+      <div className="stagger relative mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 lg:px-8">
         {eyebrow && <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-brand-400 uppercase">{eyebrow}</p>}
         <h1 className="font-display text-5xl font-bold tracking-tight uppercase sm:text-6xl">{title}</h1>
         {description && <p className="mt-3 max-w-2xl text-base text-ink-300 sm:text-lg">{description}</p>}

@@ -40,7 +40,7 @@ export default function AdminOrdersPage() {
           <EmptyState icon={Receipt} title="No orders in this list" />
         </Card>
       ) : (
-        <div className="space-y-5">
+        <div className="stagger space-y-5">
           {orders.map((order) => (
             <FulfilmentCard key={order._id} order={order} customer={order.user} amount={order.total} amountLabel={order.discount > 0 ? `Total (−${order.couponCode})` : 'Total'} />
           ))}

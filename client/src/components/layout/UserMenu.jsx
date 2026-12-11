@@ -51,27 +51,27 @@ export function UserMenu() {
       </button>
 
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-3 w-64 animate-fade-up rounded-2xl border border-ink-200 bg-white p-2 shadow-2xl">
-          <div className="flex items-center gap-3 rounded-xl bg-ink-50 p-3">
+        <div role="menu" className="absolute right-0 z-50 mt-3 w-64 animate-fade-up rounded-2xl border border-line bg-surface p-2 shadow-2xl">
+          <div className="flex items-center gap-3 rounded-xl bg-surface-2 p-3">
             <Avatar src={profile?.image} name={user.name} />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-ink-950">{user.name}</p>
-              <p className="truncate text-xs text-ink-500">{user.email}</p>
+              <p className="truncate text-sm font-semibold text-fg">{user.name}</p>
+              <p className="truncate text-xs text-muted">{user.email}</p>
               <span className="mt-1 inline-block rounded-full bg-ink-900 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-brand-400 uppercase">
                 {ROLE_LABELS[user.role]}
               </span>
             </div>
           </div>
           <div className="mt-2 space-y-0.5">
-            <Link role="menuitem" to={home} className={`${itemClass} text-ink-700 hover:bg-ink-100 hover:text-ink-950`} onClick={() => setOpen(false)}>
+            <Link role="menuitem" to={home} className={`${itemClass} text-fg-soft hover:bg-surface-3 hover:text-fg`} onClick={() => setOpen(false)}>
               <LayoutDashboard className="size-4" aria-hidden="true" /> Dashboard
             </Link>
-            <Link role="menuitem" to={`${home}/profile`} className={`${itemClass} text-ink-700 hover:bg-ink-100 hover:text-ink-950`} onClick={() => setOpen(false)}>
+            <Link role="menuitem" to={`${home}/profile`} className={`${itemClass} text-fg-soft hover:bg-surface-3 hover:text-fg`} onClick={() => setOpen(false)}>
               <UserRound className="size-4" aria-hidden="true" /> Profile settings
             </Link>
           </div>
-          <div className="mt-2 border-t border-ink-100 pt-2">
-            <button role="menuitem" type="button" onClick={handleLogout} className={`${itemClass} text-red-600 hover:bg-red-50 hover:text-red-700`}>
+          <div className="mt-2 border-t border-line pt-2">
+            <button role="menuitem" type="button" onClick={handleLogout} className={`${itemClass} text-red-400 hover:bg-red-500/10 hover:text-red-400`}>
               <LogOut className="size-4" aria-hidden="true" /> Log out
             </button>
           </div>

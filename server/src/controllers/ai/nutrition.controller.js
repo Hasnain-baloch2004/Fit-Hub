@@ -144,7 +144,7 @@ export async function addWater(req, res) {
   const checkin = await DailyCheckin.findOneAndUpdate(
     { user: req.user._id, date },
     { $inc: { waterMl: req.body.amountMl }, $setOnInsert: { user: req.user._id, date } },
-    { new: true, upsert: true },
+    { returnDocument: 'after', upsert: true },
   );
   if (checkin.waterMl < 0) {
     checkin.waterMl = 0;

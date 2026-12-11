@@ -40,7 +40,7 @@ export default function SellerOverviewPage() {
         <StatCard label="Products listed" value={stats.products} icon={Boxes} hint={`${stats.activeProducts} visible in shop`} />
       </StatGrid>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="stagger mt-8 grid gap-6 lg:grid-cols-2">
         <Card
           title="Fulfilment"
           actions={
@@ -62,11 +62,11 @@ export default function SellerOverviewPage() {
           {lowStock.length === 0 ? (
             <EmptyState icon={Boxes} title="Stock levels look healthy" className="py-6" />
           ) : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {lowStock.map((product) => (
                 <li key={product._id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <span className="flex min-w-0 items-center gap-2 text-sm text-ink-800">
-                    <TriangleAlert className="size-4 shrink-0 text-amber-600" aria-hidden="true" />
+                  <span className="flex min-w-0 items-center gap-2 text-sm text-fg-soft">
+                    <TriangleAlert className="size-4 shrink-0 text-amber-300" aria-hidden="true" />
                     <span className="truncate">{product.name}</span>
                   </span>
                   <Badge tone={product.stock === 0 ? 'danger' : 'warning'}>{product.stock === 0 ? 'Out of stock' : `${product.stock} left`}</Badge>

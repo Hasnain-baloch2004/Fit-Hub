@@ -16,16 +16,16 @@ function PendingTile({ to, icon: Icon, label, count }) {
   return (
     <Link
       to={to}
-      className="group flex items-center gap-4 rounded-2xl border border-ink-200 bg-white p-5 shadow-sm transition-colors hover:border-ink-950"
+      className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm card-hover"
     >
-      <span className="flex size-11 items-center justify-center rounded-xl bg-ink-100 text-ink-700">
+      <span className="flex size-11 items-center justify-center rounded-xl bg-surface-3 text-fg-soft">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <span className="flex-1">
-        <span className="block text-2xl font-semibold text-ink-950">{count}</span>
-        <span className="text-sm text-ink-500">{label}</span>
+        <span className="block text-2xl font-semibold text-fg">{count}</span>
+        <span className="text-sm text-muted">{label}</span>
       </span>
-      {count > 0 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Needs review</span>}
+      {count > 0 && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-300">Needs review</span>}
       <ArrowRight className="size-4 text-ink-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </Link>
   );
@@ -50,8 +50,8 @@ export default function AdminOverviewPage() {
         <StatCard label="Customers" value={counts.customers} icon={Users} hint={`${counts.bookings} trainer sessions booked`} />
       </StatGrid>
 
-      <h2 className="mt-10 mb-4 text-sm font-semibold tracking-wide text-ink-500 uppercase">Waiting for review</h2>
-      <div className="grid gap-4 md:grid-cols-3">
+      <h2 className="mt-10 mb-4 text-sm font-semibold tracking-wide text-muted uppercase">Waiting for review</h2>
+      <div className="stagger grid gap-4 md:grid-cols-3">
         <PendingTile to="/admin/memberships" icon={Crown} label="Membership payments" count={pending.subscriptions} />
         <PendingTile to="/admin/trainers" icon={UserRound} label="Trainer applications" count={pending.trainers} />
         <PendingTile to="/admin/sellers" icon={Store} label="Seller applications" count={pending.sellers} />
@@ -61,7 +61,7 @@ export default function AdminOverviewPage() {
         <RevenueChart data={monthly} />
       </div>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="stagger mt-8 grid gap-6 xl:grid-cols-[1fr_320px]">
         <Card
           title="Latest orders"
           padded={false}
@@ -84,13 +84,13 @@ export default function AdminOverviewPage() {
             <TBody>
               {recentOrders.map((order) => (
                 <tr key={order._id}>
-                  <Td className="font-medium text-ink-900">{shortId(order._id)}</Td>
+                  <Td className="font-medium text-fg">{shortId(order._id)}</Td>
                   <Td>{order.user?.name ?? '—'}</Td>
                   <Td className="whitespace-nowrap">{formatDate(order.createdAt)}</Td>
                   <Td>
                     <StatusBadge status={order.status} />
                   </Td>
-                  <Td align="right" className="font-medium text-ink-900">
+                  <Td align="right" className="font-medium text-fg">
                     {formatPKR(order.total)}
                   </Td>
                 </tr>
@@ -109,17 +109,17 @@ export default function AdminOverviewPage() {
               { icon: CalendarDays, label: 'Sessions booked', value: counts.bookings },
             ].map(({ icon: Icon, label, value, to }) => (
               <li key={label} className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-2.5 text-ink-600">
+                <span className="flex items-center gap-2.5 text-fg-soft">
                   <Icon className="size-4 text-ink-400" aria-hidden="true" />
                   {to ? (
-                    <Link to={to} className="hover:text-ink-950 hover:underline">
+                    <Link to={to} className="hover:text-fg hover:underline">
                       {label}
                     </Link>
                   ) : (
                     label
                   )}
                 </span>
-                <span className="font-semibold text-ink-950 tabular-nums">{value}</span>
+                <span className="font-semibold text-fg tabular-nums">{value}</span>
               </li>
             ))}
           </ul>

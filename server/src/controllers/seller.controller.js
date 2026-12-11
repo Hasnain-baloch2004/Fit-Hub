@@ -19,7 +19,7 @@ export async function listSellers(_req, res) {
 
 /** PATCH /api/sellers/:id/approval (admin) */
 export async function setSellerApproval(req, res) {
-  const seller = await Seller.findByIdAndUpdate(req.params.id, { isApproved: req.body.isApproved }, { new: true })
+  const seller = await Seller.findByIdAndUpdate(req.params.id, { isApproved: req.body.isApproved }, { returnDocument: 'after' })
     .populate('user', 'name email phone isActive');
   if (!seller) throw ApiError.notFound('Seller not found');
   res.json({ seller });

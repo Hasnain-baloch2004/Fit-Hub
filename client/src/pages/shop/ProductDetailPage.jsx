@@ -47,7 +47,7 @@ export default function ProductDetailPage() {
       </Button>
 
       <div className="mt-4 grid gap-10 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-3xl border border-ink-200 bg-white">
+        <div className="overflow-hidden rounded-3xl border border-line bg-surface">
           <Media src={product.image} alt={product.name} icon={Package} tone="light" className="aspect-square w-full object-contain" iconClassName="size-24" />
         </div>
 
@@ -56,13 +56,13 @@ export default function ProductDetailPage() {
             <Badge tone="dark">{CATEGORY_LABEL[product.category]}</Badge>
             <StockLabel stock={product.stock} />
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">{product.name}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-500">
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{product.name}</h1>
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
             <Store className="size-4" aria-hidden="true" /> Sold by {product.seller.businessName}
           </p>
-          <p className="mt-6 text-3xl font-semibold text-ink-950">{formatPKR(product.price)}</p>
+          <p className="mt-6 text-3xl font-semibold text-fg">{formatPKR(product.price)}</p>
 
-          <p className="mt-6 leading-relaxed whitespace-pre-line text-ink-700">{product.description}</p>
+          <p className="mt-6 leading-relaxed whitespace-pre-line text-fg-soft">{product.description}</p>
 
           {canShop && product.stock > 0 && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -73,10 +73,10 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          <ul className="mt-8 space-y-3 rounded-2xl border border-ink-200 bg-white p-5">
+          <ul className="mt-8 space-y-3 rounded-2xl border border-line bg-surface p-5">
             {PERKS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-sm text-ink-700">
-                <Icon className="size-5 text-brand-600" aria-hidden="true" />
+              <li key={text} className="flex items-center gap-3 text-sm text-fg-soft">
+                <Icon className="size-5 text-brand-400" aria-hidden="true" />
                 {text}
               </li>
             ))}
@@ -86,8 +86,8 @@ export default function ProductDetailPage() {
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-xl font-semibold text-ink-950">You might also like</h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <h2 className="text-xl font-semibold text-fg">You might also like</h2>
+          <div className="stagger mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {related.map((item) => (
               <ProductCard key={item._id} product={item} />
             ))}

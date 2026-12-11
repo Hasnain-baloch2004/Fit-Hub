@@ -80,7 +80,7 @@ export default function ShopPage() {
                   onClick={() => setParam('category', c.value)}
                   className={clsx(
                     'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
-                    selected ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-200 bg-white text-ink-700 hover:border-ink-400',
+                    selected ? 'border-brand-400 bg-brand-400 text-ink-950' : 'border-line bg-surface text-fg-soft hover:border-line-strong',
                   )}
                 >
                   <Icon className="size-4" aria-hidden="true" />
@@ -116,8 +116,8 @@ export default function ShopPage() {
             />
           ) : (
             <div className={clsx('space-y-10 transition-opacity', isPlaceholderData && 'opacity-60')}>
-              <p className="text-sm text-ink-500">{data.pagination.total} products</p>
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+              <p className="text-sm text-muted">{data.pagination.total} products</p>
+              <div className="stagger grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
                 {data.products.map((product) => (
                   <ProductCard key={product._id} product={product} />
                 ))}

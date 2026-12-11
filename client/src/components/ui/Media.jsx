@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 const PLACEHOLDER_TONES = {
   dark: 'bg-gradient-to-br from-ink-800 to-ink-950 text-brand-400',
-  light: 'bg-gradient-to-br from-ink-100 to-ink-200 text-ink-400',
+  light: 'bg-gradient-to-br from-surface-2 to-surface-3 text-muted',
 };
 
 /** An image that falls back to a branded placeholder when missing or broken. */

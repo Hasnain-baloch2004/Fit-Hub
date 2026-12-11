@@ -62,8 +62,8 @@ export default function AdminProductsPage() {
       <PageHeader title="Products" description="Moderate every product listed by sellers." />
 
       {seller && products[0] && (
-        <div className="mb-4 flex items-center gap-2 text-sm text-ink-600">
-          Showing products from <span className="font-semibold text-ink-900">{products[0].seller?.businessName}</span>
+        <div className="mb-4 flex items-center gap-2 text-sm text-fg-soft">
+          Showing products from <span className="font-semibold text-fg">{products[0].seller?.businessName}</span>
           <Button variant="ghost" size="sm" icon={X} onClick={() => setSearchParams({})}>
             Clear
           </Button>
@@ -110,8 +110,8 @@ export default function AdminProductsPage() {
                     <div className="flex items-center gap-3">
                       <Media src={product.image} alt="" icon={Package} tone="light" className="size-11 shrink-0 rounded-lg" iconClassName="size-5" />
                       <div className="min-w-0">
-                        <p className="max-w-64 truncate font-medium text-ink-900">{product.name}</p>
-                        <p className="text-xs text-ink-500">{CATEGORY_LABEL[product.category]}</p>
+                        <p className="max-w-64 truncate font-medium text-fg">{product.name}</p>
+                        <p className="text-xs text-muted">{CATEGORY_LABEL[product.category]}</p>
                       </div>
                     </div>
                   </Td>

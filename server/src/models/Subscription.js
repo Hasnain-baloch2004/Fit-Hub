@@ -24,7 +24,7 @@ const subscriptionSchema = new mongoose.Schema(
     reviewedAt: { type: Date, default: null },
     rejectionReason: { type: String, trim: true, default: '' },
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 subscriptionSchema.index({ user: 1, status: 1 });

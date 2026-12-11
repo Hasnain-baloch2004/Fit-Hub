@@ -26,7 +26,7 @@ function DayPicker({ date, onChange }) {
   return (
     <div className="flex items-center gap-2">
       <IconButton icon={ChevronLeft} size="sm" variant="secondary" label="Previous day" onClick={() => onChange(shiftDay(date, -1))} />
-      <span className="min-w-36 text-center text-sm font-semibold text-ink-900">{date === today ? 'Today' : formatDate(date)}</span>
+      <span className="min-w-36 text-center text-sm font-semibold text-fg">{date === today ? 'Today' : formatDate(date)}</span>
       <IconButton icon={ChevronRight} size="sm" variant="secondary" label="Next day" disabled={date >= today} onClick={() => onChange(shiftDay(date, 1))} />
     </div>
   );
@@ -38,12 +38,12 @@ function WaterCard({ water, isToday }) {
   return (
     <Card title="Water" description={`Goal ${(water.targetMl / 1000).toFixed(1)} L`}>
       <div className="flex items-center gap-4">
-        <span className="flex size-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+        <span className="flex size-12 items-center justify-center rounded-xl bg-sky-500/10 text-sky-300">
           <Droplets className="size-6" aria-hidden="true" />
         </span>
         <div className="flex-1">
-          <p className="text-2xl font-semibold text-ink-950">{(water.ml / 1000).toFixed(2)} L</p>
-          <p className="text-xs text-ink-500">{glasses} glass{glasses === 1 ? '' : 'es'} of 250 ml</p>
+          <p className="text-2xl font-semibold text-fg">{(water.ml / 1000).toFixed(2)} L</p>
+          <p className="text-xs text-muted">{glasses} glass{glasses === 1 ? '' : 'es'} of 250 ml</p>
         </div>
         {isToday && (
           <div className="flex gap-2">
@@ -62,26 +62,26 @@ function MealSection({ meal, logs }) {
   const total = logs.reduce((sum, log) => sum + log.calories, 0);
   return (
     <div>
-      <div className="flex items-baseline justify-between border-b border-ink-100 pb-2">
-        <h3 className="font-semibold text-ink-950">{meal.label}</h3>
-        <span className="text-sm text-ink-500 tabular-nums">{Math.round(total)} kcal</span>
+      <div className="flex items-baseline justify-between border-b border-line pb-2">
+        <h3 className="font-semibold text-fg">{meal.label}</h3>
+        <span className="text-sm text-muted tabular-nums">{Math.round(total)} kcal</span>
       </div>
       {logs.length === 0 ? (
         <p className="py-3 text-sm text-ink-400">Nothing logged</p>
       ) : (
-        <ul className="divide-y divide-ink-100">
+        <ul className="divide-y divide-line">
           {logs.map((log) => (
             <li key={log._id} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 truncate text-sm font-medium text-ink-900">
+                <p className="flex items-center gap-2 truncate text-sm font-medium text-fg">
                   {log.name}
                   {log.isEstimate && <Badge tone="warning">estimate</Badge>}
                 </p>
-                <p className="text-xs text-ink-500 tabular-nums">
+                <p className="text-xs text-muted tabular-nums">
                   {log.grams} g · P {log.protein} · C {log.carbs} · F {log.fat}
                 </p>
               </div>
-              <span className="text-sm font-semibold text-ink-900 tabular-nums">{log.calories}</span>
+              <span className="text-sm font-semibold text-fg tabular-nums">{log.calories}</span>
               <IconButton icon={Trash2} size="sm" variant="danger-ghost" label={`Remove ${log.name}`} onClick={() => remove.mutate(log._id)} />
             </li>
           ))}
@@ -137,7 +137,7 @@ function Tracker() {
               <MacroMeter label="Fat" consumed={consumed.fat} target={targets?.fat} />
             </div>
           </div>
-          {!targets && <p className="mt-4 text-sm text-ink-500">Complete your fitness profile to see personal targets.</p>}
+          {!targets && <p className="mt-4 text-sm text-muted">Complete your fitness profile to see personal targets.</p>}
         </Card>
         <WaterCard water={water} isToday={isToday} />
       </div>

@@ -37,12 +37,12 @@ function MembershipCard() {
   }
 
   return (
-    <div className="rounded-2xl border border-dashed border-ink-300 bg-white p-6">
-      <p className="flex items-center gap-2 font-semibold text-ink-950">
-        {pending ? <Clock className="size-5 text-amber-600" aria-hidden="true" /> : <Crown className="size-5 text-ink-400" aria-hidden="true" />}
+    <div className="rounded-2xl border border-dashed border-line-strong bg-surface p-6">
+      <p className="flex items-center gap-2 font-semibold text-fg">
+        {pending ? <Clock className="size-5 text-amber-300" aria-hidden="true" /> : <Crown className="size-5 text-ink-400" aria-hidden="true" />}
         {pending ? 'Payment under review' : 'No active membership'}
       </p>
-      <p className="mt-1 text-sm text-ink-600">
+      <p className="mt-1 text-sm text-fg-soft">
         {pending
           ? `Your ${pending.planSnapshot.name} request is being verified — usually within 24 hours.`
           : 'Get unlimited access to every partner gym and book trainers.'}
@@ -82,7 +82,7 @@ export default function AccountOverviewPage() {
         <MembershipCard />
       </div>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-2">
+      <div className="stagger mt-8 grid gap-6 xl:grid-cols-2">
         <Card title="Next sessions" actions={<Button to="/account/bookings" variant="ghost" size="sm" iconRight={ArrowRight}>All sessions</Button>}>
           {upcoming.length === 0 ? (
             <EmptyState icon={CalendarDays} title="No upcoming sessions" description="Book a trainer to plan your next workout." action={<Button to="/trainers" variant="secondary">Find a trainer</Button>} className="py-6" />
@@ -104,17 +104,17 @@ export default function AccountOverviewPage() {
           {allOrders.length === 0 ? (
             <EmptyState icon={ShoppingBag} title="No orders yet" description="Supplements and gear, delivered to your door." action={<Button to="/shop" variant="secondary">Visit the shop</Button>} className="py-6" />
           ) : (
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-line">
               {allOrders.slice(0, 4).map((order) => (
                 <li key={order._id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="font-medium text-ink-900">Order {shortId(order._id)}</p>
-                    <p className="truncate text-sm text-ink-500">
+                    <p className="font-medium text-fg">Order {shortId(order._id)}</p>
+                    <p className="truncate text-sm text-muted">
                       {formatDate(order.createdAt)} · {pluralize(order.items.reduce((n, i) => n + i.quantity, 0), 'item')}
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className="font-semibold text-ink-900">{formatPKR(order.total)}</span>
+                    <span className="font-semibold text-fg">{formatPKR(order.total)}</span>
                     <StatusBadge status={order.status} />
                   </div>
                 </li>

@@ -24,7 +24,7 @@ function niceScale(maxValue) {
 
 function Legend() {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-600">
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-fg-soft">
       {SERIES.map((series) => (
         <li key={series.key} className="flex items-center gap-2">
           <span className="size-3 rounded-[3px]" style={{ background: series.color }} aria-hidden="true" />
@@ -42,22 +42,22 @@ function Tooltip({ point, edge }) {
   return (
     <div
       className={clsx(
-        'pointer-events-none absolute bottom-full z-10 mb-2 w-60 rounded-lg border border-ink-200 bg-white p-3 text-left shadow-lg',
+        'pointer-events-none absolute bottom-full z-10 mb-2 w-60 rounded-lg border border-line bg-surface p-3 text-left shadow-lg',
         placement,
       )}
     >
-      <p className="mb-2 text-xs font-medium text-ink-500">{formatMonth(point.month)}</p>
+      <p className="mb-2 text-xs font-medium text-muted">{formatMonth(point.month)}</p>
       <ul className="space-y-1.5">
         {SERIES.map((series) => (
           <li key={series.key} className="flex items-center gap-2 text-sm whitespace-nowrap">
             <span className="h-0.5 w-3 shrink-0 rounded-full" style={{ background: series.color }} aria-hidden="true" />
-            <span className="font-semibold text-ink-950">{formatPKR(point[series.key])}</span>
-            <span className="text-xs text-ink-500">{series.label}</span>
+            <span className="font-semibold text-fg">{formatPKR(point[series.key])}</span>
+            <span className="text-xs text-muted">{series.label}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-2 border-t border-ink-100 pt-2 text-sm">
-        <span className="font-semibold text-ink-950">{formatPKR(total)}</span> <span className="text-xs text-ink-500">total</span>
+      <p className="mt-2 border-t border-line pt-2 text-sm">
+        <span className="font-semibold text-fg">{formatPKR(total)}</span> <span className="text-xs text-muted">total</span>
       </p>
     </div>
   );
@@ -72,7 +72,7 @@ function StackedColumns({ data }) {
   return (
     <div className="flex gap-3 pt-3">
       {/* Y axis */}
-      <div className="relative h-56 w-10 shrink-0 text-right text-xs text-ink-500 tabular-nums" aria-hidden="true">
+      <div className="relative h-56 w-10 shrink-0 text-right text-xs text-muted tabular-nums" aria-hidden="true">
         {ticks.map((tick) => (
           <span key={tick} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(tick / max) * 100}%` }}>
             {tick === 0 ? '0' : formatCompact(tick)}
@@ -86,7 +86,7 @@ function StackedColumns({ data }) {
           {ticks.map((tick) => (
             <div
               key={tick}
-              className={clsx('absolute inset-x-0 border-t', tick === 0 ? 'border-[#c2c2c2]' : 'border-[#e7e7e7]')}
+              className={clsx('absolute inset-x-0 border-t', tick === 0 ? 'border-line-strong' : 'border-line')}
               style={{ bottom: `${(tick / max) * 100}%` }}
               aria-hidden="true"
             />
@@ -107,14 +107,14 @@ function StackedColumns({ data }) {
                   onBlur={() => setActive(null)}
                   className={clsx(
                     'relative flex h-full cursor-default flex-col items-center justify-end rounded-t-md transition-colors focus-visible:outline-2',
-                    active === index && 'bg-ink-100/70',
+                    active === index && 'bg-surface-3',
                   )}
                 >
                   {active === index && (
                     <Tooltip point={point} edge={index === 0 ? 'start' : index === data.length - 1 ? 'end' : 'center'} />
                   )}
                   {/* Top segment first; 2px surface gap between segments */}
-                  <div className="flex w-full max-w-6 flex-col gap-0.5" style={{ width: '45%' }}>
+                  <div className="flex w-full max-w-6 origin-bottom animate-[grow-up_0.8s_ease-out_backwards] flex-col gap-0.5" style={{ width: '45%' }}>
                     {[...visible].reverse().map((series, i) => (
                       <div
                         key={series.key}
@@ -130,7 +130,7 @@ function StackedColumns({ data }) {
         </div>
 
         {/* X axis */}
-        <div className="mt-2 grid text-center text-xs text-ink-500" style={{ gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))` }} aria-hidden="true">
+        <div className="mt-2 grid text-center text-xs text-muted" style={{ gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))` }} aria-hidden="true">
           {data.map((point) => (
             <span key={point.month}>{formatMonth(point.month)}</span>
           ))}
@@ -163,7 +163,7 @@ function RevenueTable({ data }) {
                 {formatPKR(point[s.key])}
               </Td>
             ))}
-            <Td align="right" className="font-semibold text-ink-900">
+            <Td align="right" className="font-semibold text-fg">
               {formatPKR(SERIES.reduce((sum, s) => sum + point[s.key], 0))}
             </Td>
           </tr>

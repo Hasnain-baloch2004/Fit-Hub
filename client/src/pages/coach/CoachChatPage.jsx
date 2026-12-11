@@ -49,9 +49,9 @@ function Chat() {
   });
 
   return (
-    <div className="grid h-[calc(100dvh-13rem)] min-h-[30rem] overflow-hidden rounded-2xl border border-ink-200 bg-ink-50 shadow-sm lg:grid-cols-[260px_1fr]">
-      <aside className="hidden flex-col border-r border-ink-200 bg-white lg:flex">
-        <div className="border-b border-ink-100 p-3">
+    <div className="grid h-[calc(100dvh-13rem)] min-h-[30rem] overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-sm lg:grid-cols-[260px_1fr]">
+      <aside className="hidden flex-col border-r border-line bg-surface lg:flex">
+        <div className="border-b border-line p-3">
           <Button icon={MessageSquarePlus} className="w-full" onClick={() => open(null)}>
             New chat
           </Button>
@@ -64,11 +64,11 @@ function Chat() {
                 onClick={() => open(c._id)}
                 className={clsx(
                   'min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors',
-                  selected === c._id ? 'bg-ink-100 text-ink-950' : 'text-ink-700 hover:bg-ink-50',
+                  selected === c._id ? 'bg-surface-3 text-fg' : 'text-fg-soft hover:bg-surface-2',
                 )}
               >
                 <span className="block truncate text-sm font-medium">{c.title}</span>
-                <span className="text-xs text-ink-500">{formatDate(c.updatedAt)}</span>
+                <span className="text-xs text-muted">{formatDate(c.updatedAt)}</span>
               </button>
               <IconButton
                 icon={Trash2}
@@ -82,12 +82,12 @@ function Chat() {
               />
             </li>
           ))}
-          {conversations.data?.length === 0 && <li className="px-3 py-2 text-sm text-ink-500">No conversations yet.</li>}
+          {conversations.data?.length === 0 && <li className="px-3 py-2 text-sm text-muted">No conversations yet.</li>}
         </ul>
       </aside>
       <div className="flex min-h-0 flex-col">
-        <div className="flex items-center justify-between border-b border-ink-100 bg-white px-4 py-2.5 lg:hidden">
-          <span className="text-sm font-medium text-ink-700">Coach chat</span>
+        <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5 lg:hidden">
+          <span className="text-sm font-medium text-fg-soft">Coach chat</span>
           <Button size="sm" variant="secondary" icon={MessageSquarePlus} onClick={() => open(null)}>
             New
           </Button>

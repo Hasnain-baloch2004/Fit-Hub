@@ -4,7 +4,7 @@ import * as coach from '../controllers/ai/coach.controller.js';
 import * as nutrition from '../controllers/ai/nutrition.controller.js';
 import * as plans from '../controllers/ai/plans.controller.js';
 import * as progress from '../controllers/ai/progress.controller.js';
-import { aiRateLimit, attachAITier, enforceDailyQuota, requireMember } from '../middleware/aiAccess.js';
+import { aiRateLimit, attachAITier, enforceDailyQuota, lookupRateLimit, requireMember } from '../middleware/aiAccess.js';
 import { foodImageUpload, progressPhotoUpload } from '../middleware/aiUpload.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
@@ -34,6 +34,9 @@ router.use(attachAITier);
 
 const member = [requireAuth, requireMember];
 const usesAI = [aiRateLimit, enforceDailyQuota]; // endpoints that call an AI provider
+/** Saving progress only counts against the AI limit when a photo is to be analysed. */
+const onlyWhenAnalyzing = (middleware) => (req, res, next) =>
+  req.file && req.body.analyze ? middleware(req, res, next) : next();
 
 /* Phase 1 — basic AI, profile, chat */
 router.get('/status', coach.getStatus);
@@ -64,8 +67,8 @@ router.get('/workout-history', ...member, plans.getWorkoutHistory);
 
 /* Phase 3 — food scanner & calorie tracker */
 router.post('/food/scan', ...member, ...usesAI, ...foodImageUpload, nutrition.scanFood);
-router.get('/food/search', ...member, validate(foodSearchQuery, 'query'), nutrition.searchFood);
-router.get('/food/barcode/:code', ...member, nutrition.barcodeLookup);
+router.get('/food/search', ...member, lookupRateLimit, validate(foodSearchQuery, 'query'), nutrition.searchFood);
+router.get('/food/barcode/:code', ...member, lookupRateLimit, nutrition.barcodeLookup);
 router.post('/food/logs', ...member, validate(foodLogSchema), nutrition.addFoodLogs);
 router.delete('/food/logs/:id', ...member, nutrition.deleteFoodLog);
 router.get('/tracker', ...member, validate(dateQuery, 'query'), nutrition.getTracker);
@@ -73,7 +76,14 @@ router.post('/water', ...member, validate(waterSchema), nutrition.addWater);
 
 /* Phase 4 — body progress */
 router.get('/progress', ...member, progress.listProgress);
-router.post('/progress', ...member, ...usesAI, ...progressPhotoUpload, validate(progressSchema), progress.createProgress);
+router.post(
+  '/progress',
+  ...member,
+  ...progressPhotoUpload,
+  validate(progressSchema),
+  ...usesAI.map(onlyWhenAnalyzing),
+  progress.createProgress,
+);
 router.post('/progress/:id/analyze', ...member, ...usesAI, progress.analyzeProgress);
 router.get('/progress/:id/photo', ...member, progress.getProgressPhoto);
 router.delete('/progress/:id', ...member, progress.deleteProgress);

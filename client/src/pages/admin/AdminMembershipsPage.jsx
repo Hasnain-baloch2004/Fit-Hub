@@ -36,21 +36,21 @@ function ReceiptModal({ subscription, onClose }) {
     <Modal open={Boolean(subscription)} onClose={onClose} title="Payment receipt" size="lg">
       {subscription && (
         <div className="space-y-5">
-          <dl className="grid gap-3 rounded-xl bg-ink-50 p-4 text-sm sm:grid-cols-3">
+          <dl className="grid gap-3 rounded-xl bg-surface-2 p-4 text-sm sm:grid-cols-3">
             <div>
-              <dt className="text-ink-500">Member</dt>
-              <dd className="font-medium text-ink-900">{subscription.user?.name}</dd>
+              <dt className="text-muted">Member</dt>
+              <dd className="font-medium text-fg">{subscription.user?.name}</dd>
             </div>
             <div>
-              <dt className="text-ink-500">Amount due</dt>
-              <dd className="font-medium text-ink-900">{formatPKR(subscription.planSnapshot.price)}</dd>
+              <dt className="text-muted">Amount due</dt>
+              <dd className="font-medium text-fg">{formatPKR(subscription.planSnapshot.price)}</dd>
             </div>
             <div>
-              <dt className="text-ink-500">{PAYMENT_LABEL[subscription.paymentMethod]} transaction</dt>
-              <dd className="font-mono font-medium text-ink-900">{subscription.transactionId}</dd>
+              <dt className="text-muted">{PAYMENT_LABEL[subscription.paymentMethod]} transaction</dt>
+              <dd className="font-mono font-medium text-fg">{subscription.transactionId}</dd>
             </div>
           </dl>
-          <img src={url} alt={`Payment receipt from ${subscription.user?.name}`} className="max-h-[60vh] w-full rounded-xl border border-ink-200 bg-ink-50 object-contain" />
+          <img src={url} alt={`Payment receipt from ${subscription.user?.name}`} className="max-h-[60vh] w-full rounded-xl border border-line bg-surface-2 object-contain" />
           <div className="flex flex-wrap justify-between gap-3">
             <Button variant="ghost" icon={ExternalLink} onClick={() => window.open(url, '_blank', 'noopener')}>
               Open full size
@@ -148,21 +148,21 @@ export default function AdminMembershipsPage() {
               {data.map((s) => (
                 <tr key={s._id}>
                   <Td>
-                    <p className="font-medium text-ink-900">{s.user?.name ?? 'Deleted user'}</p>
-                    <p className="text-xs text-ink-500">{s.user?.email}</p>
+                    <p className="font-medium text-fg">{s.user?.name ?? 'Deleted user'}</p>
+                    <p className="text-xs text-muted">{s.user?.email}</p>
                   </Td>
                   <Td className="whitespace-nowrap">
-                    <p className="font-medium text-ink-900">{s.planSnapshot.name}</p>
-                    <p className="text-xs text-ink-500">{formatPKR(s.planSnapshot.price)}</p>
+                    <p className="font-medium text-fg">{s.planSnapshot.name}</p>
+                    <p className="text-xs text-muted">{formatPKR(s.planSnapshot.price)}</p>
                   </Td>
                   <Td className="whitespace-nowrap">
                     {PAYMENT_LABEL[s.paymentMethod]}
-                    <p className="font-mono text-xs text-ink-500">{s.transactionId}</p>
+                    <p className="font-mono text-xs text-muted">{s.transactionId}</p>
                   </Td>
                   <Td className="whitespace-nowrap">{formatDate(s.createdAt)}</Td>
                   <Td>
                     <StatusBadge status={s.status === 'active' && !s.isCurrent ? 'expired' : s.status} />
-                    {s.status === 'active' && <p className="mt-1 text-xs whitespace-nowrap text-ink-500">until {formatDate(s.endDate)}</p>}
+                    {s.status === 'active' && <p className="mt-1 text-xs whitespace-nowrap text-muted">until {formatDate(s.endDate)}</p>}
                   </Td>
                   <Td align="right">
                     <div className="flex justify-end gap-2">

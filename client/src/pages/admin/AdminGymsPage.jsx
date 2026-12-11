@@ -56,22 +56,22 @@ export default function AdminGymsPage() {
           <EmptyState icon={Building2} title="No gyms yet" action={<Button icon={Plus} onClick={() => setEditing({})}>Add your first gym</Button>} />
         </Card>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {data.map((gym) => (
-            <article key={gym._id} className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm">
+            <article key={gym._id} className="card-hover overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
               <Media src={gym.image} alt={gym.name} icon={Building2} className="aspect-[16/9] w-full" />
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="font-semibold text-ink-950">{gym.name}</h2>
+                  <h2 className="font-semibold text-fg">{gym.name}</h2>
                   <StatusBadge status={gym.isActive ? 'active' : 'hidden'} />
                 </div>
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-600">
+                <p className="mt-2 flex items-center gap-1.5 text-sm text-fg-soft">
                   <MapPin className="size-4 text-ink-400" aria-hidden="true" /> {gym.address}, {gym.city}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-600">
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-fg-soft">
                   <UsersRound className="size-4 text-ink-400" aria-hidden="true" /> {gym.trainerCount} trainer(s)
                 </p>
-                <div className="mt-4 flex justify-end gap-1 border-t border-ink-100 pt-3">
+                <div className="mt-4 flex justify-end gap-1 border-t border-line pt-3">
                   <IconButton icon={Pencil} label={`Edit ${gym.name}`} size="sm" onClick={() => setEditing(gym)} />
                   <IconButton icon={Trash2} label={`Delete ${gym.name}`} size="sm" variant="danger-ghost" onClick={() => handleDelete(gym)} />
                 </div>

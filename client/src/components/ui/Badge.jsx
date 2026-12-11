@@ -1,13 +1,13 @@
 import { clsx } from 'clsx';
 
 const TONES = {
-  neutral: 'bg-ink-100 text-ink-700 ring-ink-500/15',
-  brand: 'bg-brand-100 text-brand-800 ring-brand-600/25',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-600/25',
-  danger: 'bg-red-50 text-red-700 ring-red-600/20',
-  info: 'bg-sky-50 text-sky-700 ring-sky-600/20',
-  dark: 'bg-ink-900 text-white ring-ink-900',
+  neutral: 'bg-surface-3 text-fg-soft ring-white/10',
+  brand: 'bg-brand-400/15 text-brand-300 ring-brand-600/25',
+  success: 'bg-emerald-500/10 text-emerald-300 ring-emerald-400/30',
+  warning: 'bg-amber-500/10 text-amber-300 ring-amber-400/30',
+  danger: 'bg-red-500/10 text-red-400 ring-red-400/30',
+  info: 'bg-sky-500/10 text-sky-300 ring-sky-400/30',
+  dark: 'bg-ink-950/85 text-white ring-white/15 backdrop-blur-sm',
 };
 
 export function Badge({ tone = 'neutral', icon: Icon, className, children }) {

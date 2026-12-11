@@ -18,7 +18,13 @@ const CLIENT_DIST = path.resolve(__dirname, '../../client/dist');
 export function createApp() {
   const app = express();
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+      // "blob:" lets the browser preview an image before it is uploaded.
+      contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'blob:'] } },
+    }),
+  );
   app.use(cors({ origin: env.clientUrl, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());

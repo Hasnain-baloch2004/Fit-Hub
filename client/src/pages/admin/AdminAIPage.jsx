@@ -59,7 +59,7 @@ export default function AdminAIPage() {
               const row = usage[provider.name];
               return (
                 <tr key={provider.name}>
-                  <Td className="font-semibold text-ink-900 capitalize">{provider.name}</Td>
+                  <Td className="font-semibold text-fg capitalize">{provider.name}</Td>
                   <Td>
                     <ProviderStatus provider={provider} />
                   </Td>
@@ -67,10 +67,10 @@ export default function AdminAIPage() {
                     <p className="truncate" title={provider.textModels.join(', ')}>Text: {provider.textModels.join(', ') || '—'}</p>
                     <p className="truncate" title={provider.visionModels.join(', ')}>Vision: {provider.visionModels.join(', ') || '—'}</p>
                     {provider.keys && (
-                      <p className="mt-1 font-medium text-ink-700">
+                      <p className="mt-1 font-medium text-fg-soft">
                         API keys: {provider.keys.filter((k) => k.available).length} of {provider.keys.length} available
                         {provider.keys.some((k) => !k.available) && (
-                          <span className="block font-normal text-amber-700">
+                          <span className="block font-normal text-amber-300">
                             Resting: {provider.keys.filter((k) => !k.available).map((k) => `${k.key} until ${formatDateTime(k.restingUntil)}`).join(', ')}
                           </span>
                         )}
@@ -83,8 +83,8 @@ export default function AdminAIPage() {
                   <Td className="max-w-72 text-xs">
                     {provider.lastError ? (
                       <>
-                        <p className="truncate text-red-700" title={provider.lastError}>{provider.lastError}</p>
-                        <p className="text-ink-500">{formatDateTime(provider.lastErrorAt)}</p>
+                        <p className="truncate text-red-400" title={provider.lastError}>{provider.lastError}</p>
+                        <p className="text-muted">{formatDateTime(provider.lastErrorAt)}</p>
                       </>
                     ) : (
                       '—'
@@ -99,15 +99,15 @@ export default function AdminAIPage() {
 
       <Card title="Successful requests by feature (24h)" className="mt-6">
         {data.last24h.byTask.length === 0 ? (
-          <p className="flex items-center gap-2 text-sm text-ink-500">
+          <p className="flex items-center gap-2 text-sm text-muted">
             <Activity className="size-4" aria-hidden="true" /> No AI usage in the last 24 hours.
           </p>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {data.last24h.byTask.map((task) => (
-              <li key={task._id} className="rounded-xl bg-ink-50 p-3">
-                <p className="text-xs text-ink-500 capitalize">{task._id.replace(/_/g, ' ')}</p>
-                <p className="text-xl font-semibold text-ink-950">{task.requests}</p>
+              <li key={task._id} className="rounded-xl bg-surface-2 p-3">
+                <p className="text-xs text-muted capitalize">{task._id.replace(/_/g, ' ')}</p>
+                <p className="text-xl font-semibold text-fg">{task.requests}</p>
               </li>
             ))}
           </ul>

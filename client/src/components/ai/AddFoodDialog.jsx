@@ -26,9 +26,9 @@ function Portion({ food, date, defaultMeal, onDone, onBack }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl bg-ink-50 p-4">
-        <p className="font-semibold text-ink-950">{food.name}</p>
-        <p className="text-xs text-ink-500">
+      <div className="rounded-xl bg-surface-2 p-4">
+        <p className="font-semibold text-fg">{food.name}</p>
+        <p className="text-xs text-muted">
           Per 100 g: {food.per100g.calories} kcal · P {food.per100g.protein} g · C {food.per100g.carbs} g · F {food.per100g.fat} g
         </p>
       </div>
@@ -36,8 +36,8 @@ function Portion({ food, date, defaultMeal, onDone, onBack }) {
         <Input label="Quantity (g)" type="number" min="1" max="5000" value={grams} onChange={(e) => setGrams(e.target.value)} />
         <Select label="Meal" options={MEAL_OPTIONS} value={mealType} onChange={(e) => setMealType(e.target.value)} />
       </div>
-      <p className="text-sm text-ink-600">
-        That&apos;s <span className="font-semibold text-ink-950">{kcal} kcal</span>.
+      <p className="text-sm text-fg-soft">
+        That&apos;s <span className="font-semibold text-fg">{kcal} kcal</span>.
       </p>
       <div className="flex justify-between gap-3">
         <Button variant="secondary" onClick={onBack}>
@@ -65,18 +65,18 @@ function SearchTab({ onPick }) {
     <div className="space-y-3">
       <Input aria-label="Search foods" icon={Search} placeholder="e.g. boiled egg, basmati rice, banana" value={term} onChange={(e) => setTerm(e.target.value)} data-autofocus />
       {results.isFetching && <Spinner className="mx-auto block" />}
-      {results.isError && <p className="text-sm text-red-600">{getErrorMessage(results.error)}</p>}
-      <ul className="max-h-72 divide-y divide-ink-100 overflow-y-auto">
+      {results.isError && <p className="text-sm text-red-400">{getErrorMessage(results.error)}</p>}
+      <ul className="max-h-72 divide-y divide-line overflow-y-auto">
         {(results.data ?? []).map((food) => (
           <li key={food.fdcId}>
-            <button type="button" onClick={() => onPick(food)} className="flex w-full items-center justify-between gap-3 px-1 py-2.5 text-left hover:bg-ink-50">
-              <span className="text-sm text-ink-800">{food.name}</span>
-              <span className="shrink-0 text-xs text-ink-500">{food.per100g.calories} kcal/100g</span>
+            <button type="button" onClick={() => onPick(food)} className="flex w-full items-center justify-between gap-3 px-1 py-2.5 text-left hover:bg-surface-2">
+              <span className="text-sm text-fg-soft">{food.name}</span>
+              <span className="shrink-0 text-xs text-muted">{food.per100g.calories} kcal/100g</span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="text-xs text-ink-500">Nutrition data from USDA FoodData Central.</p>
+      <p className="text-xs text-muted">Nutrition data from USDA FoodData Central.</p>
     </div>
   );
 }
@@ -102,7 +102,7 @@ function BarcodeTab({ onPick }) {
           Look up
         </Button>
       </div>
-      <p className="text-xs text-ink-500">Packaged products from Open Food Facts.</p>
+      <p className="text-xs text-muted">Packaged products from Open Food Facts.</p>
     </div>
   );
 }
@@ -124,7 +124,7 @@ function CustomTab({ onPick }) {
       }}
     >
       <Input label="Food name" value={values.name} onChange={set('name')} required />
-      <p className="text-xs font-medium text-ink-500">Nutrition per 100 g</p>
+      <p className="text-xs font-medium text-muted">Nutrition per 100 g</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Input label="kcal" type="number" min="0" value={values.calories} onChange={set('calories')} required />
         <Input label="Protein g" type="number" min="0" step="0.1" value={values.protein} onChange={set('protein')} />

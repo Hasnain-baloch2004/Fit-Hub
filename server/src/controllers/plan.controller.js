@@ -22,7 +22,7 @@ export async function createPlan(req, res) {
 }
 
 export async function updatePlan(req, res) {
-  const plan = await Plan.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+  const plan = await Plan.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
   if (!plan) throw ApiError.notFound('Plan not found');
   res.json({ plan });
 }

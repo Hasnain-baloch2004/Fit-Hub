@@ -1,9 +1,11 @@
 import { isAdmin } from '../middleware/auth.js';
+import { Order } from '../models/Order.js';
 import { Product } from '../models/Product.js';
 import { Seller } from '../models/Seller.js';
 import { ApiError } from '../utils/ApiError.js';
 import { imageUrl, removeImage } from '../utils/files.js';
 import { containsRegex } from '../utils/query.js';
+import { visibleSellerIds } from '../utils/visibility.js';
 
 const SORTS = {
   newest: { createdAt: -1 },
@@ -11,9 +13,6 @@ const SORTS = {
   'price-desc': { price: -1 },
   name: { name: 1 },
 };
-
-/** Sellers whose products may be shown in the public shop. */
-const approvedSellerIds = () => Seller.find({ isApproved: true }).distinct('_id');
 
 export async function getMySeller(req) {
   const seller = await Seller.findOne({ user: req.user._id });
@@ -26,7 +25,7 @@ export async function listProducts(req, res) {
   const { search, category, seller, sort = 'newest', page = 1, limit = 12, scope } = req.validatedQuery;
   const adminView = isAdmin(req) && scope === 'all';
 
-  const filter = adminView ? {} : { isActive: true, seller: { $in: await approvedSellerIds() } };
+  const filter = adminView ? {} : { isActive: true, seller: { $in: await visibleSellerIds() } };
   if (category) filter.category = category;
   if (seller) filter.$and = [{ seller }]; // combined with the approved-sellers condition above
   if (search) filter.$or = [{ name: containsRegex(search) }, { description: containsRegex(search) }];
@@ -50,14 +49,15 @@ export async function listProducts(req, res) {
 export async function getProduct(req, res) {
   const product = await Product.findById(req.params.id).populate('seller', 'businessName isApproved user');
   const isOwner = product && req.user && String(product.seller.user) === String(req.user._id);
-  const isPublic = product?.isActive && product.seller.isApproved;
+  const sellerIds = await visibleSellerIds();
+  const isPublic = product?.isActive && sellerIds.some((id) => id.equals(product.seller._id));
   if (!product || (!isPublic && !isAdmin(req) && !isOwner)) throw ApiError.notFound('Product not found');
 
   const related = await Product.find({
     _id: { $ne: product._id },
     category: product.category,
     isActive: true,
-    seller: { $in: await approvedSellerIds() },
+    seller: { $in: sellerIds },
   })
     .populate('seller', 'businessName')
     .limit(4);
@@ -97,21 +97,25 @@ async function findEditableProduct(req) {
   return product;
 }
 
+/** Past orders show the product photo, so keep the file while any order uses it. */
+async function removeUnusedImage(url) {
+  if (url && !(await Order.exists({ 'items.image': url }))) await removeImage(url);
+}
+
 export async function updateProduct(req, res) {
   const product = await findEditableProduct(req);
   Object.assign(product, req.body);
-  if (req.file) {
-    await removeImage(product.image);
-    product.image = imageUrl(req.file.filename);
-  }
+  const oldImage = product.image;
+  if (req.file) product.image = imageUrl(req.file.filename);
   await product.save();
+  if (req.file) await removeUnusedImage(oldImage); // only once the new one is saved
   res.json({ product });
 }
 
 /** Orders keep a copy of product details, so deleting a product is safe. */
 export async function deleteProduct(req, res) {
   const product = await findEditableProduct(req);
-  await removeImage(product.image);
   await product.deleteOne();
+  await removeUnusedImage(product.image);
   res.json({ message: 'Product deleted' });
 }

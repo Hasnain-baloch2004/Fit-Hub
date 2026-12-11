@@ -43,7 +43,7 @@ export default function SellerOrdersPage() {
       {orders.length === 0 ? (
         <EmptyState icon={ClipboardList} title="No orders in this list" description="New orders for your products appear under “To ship”." />
       ) : (
-        <div className="space-y-5">
+        <div className="stagger space-y-5">
           {orders.map((order) => (
             <FulfilmentCard key={order._id} order={order} customer={order.customer} amount={order.sellerTotal} amountLabel="Your earnings" />
           ))}

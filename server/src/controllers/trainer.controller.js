@@ -7,6 +7,7 @@ import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 import { imageUrl, removeImage } from '../utils/files.js';
 import { containsRegex } from '../utils/query.js';
+import { inactiveUserIds } from '../utils/visibility.js';
 
 const SORTS = {
   rating: { 'rating.average': -1, 'rating.count': -1 },
@@ -25,7 +26,7 @@ export async function listTrainers(req, res) {
     if (status) filter.isApproved = status === 'approved';
   } else {
     filter.isApproved = true;
-    filter.user = { $nin: await User.find({ role: 'trainer', isActive: false }).distinct('_id') };
+    filter.user = { $nin: await inactiveUserIds('trainer') };
   }
 
   if (gym) filter.gym = gym;
@@ -48,9 +49,10 @@ export async function listTrainers(req, res) {
 
 /** GET /api/trainers/:id — public profile with recent reviews. */
 export async function getTrainer(req, res) {
-  const trainer = await Trainer.findById(req.params.id).populate('user', 'name').populate('gym', 'name city address');
-  const isOwner = req.user && trainer && String(trainer.user._id) === String(req.user._id);
-  if (!trainer || (!trainer.isApproved && !isAdmin(req) && !isOwner)) {
+  const trainer = await Trainer.findById(req.params.id).populate('user', 'name isActive').populate('gym', 'name city address');
+  const isOwner = Boolean(req.user && trainer?.user) && String(trainer.user._id) === String(req.user._id);
+  const isPublic = trainer?.isApproved && trainer.user?.isActive;
+  if (!trainer?.user || (!isPublic && !isAdmin(req) && !isOwner)) {
     throw ApiError.notFound('Trainer not found');
   }
 
@@ -72,11 +74,10 @@ export async function updateMyProfile(req, res) {
   }
 
   Object.assign(trainer, req.body);
-  if (req.file) {
-    await removeImage(trainer.image);
-    trainer.image = imageUrl(req.file.filename);
-  }
+  const oldImage = trainer.image;
+  if (req.file) trainer.image = imageUrl(req.file.filename);
   await trainer.save();
+  if (req.file) await removeImage(oldImage);
   await trainer.populate('gym', 'name city');
   res.json({ profile: trainer });
 }
@@ -86,7 +87,7 @@ export async function setTrainerApproval(req, res) {
   const trainer = await Trainer.findByIdAndUpdate(
     req.params.id,
     { isApproved: req.body.isApproved },
-    { new: true },
+    { returnDocument: 'after' },
   ).populate('user', 'name email phone isActive createdAt').populate('gym', 'name city');
   if (!trainer) throw ApiError.notFound('Trainer not found');
   res.json({ trainer });

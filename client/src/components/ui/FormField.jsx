@@ -3,31 +3,31 @@ import { ChevronDown } from 'lucide-react';
 import { useId } from 'react';
 
 const controlBase =
-  'block w-full rounded-lg border bg-white text-base text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:outline-none focus:ring-2 disabled:bg-ink-100 disabled:text-ink-500 sm:text-sm';
+  'block w-full rounded-lg border bg-surface text-base text-fg shadow-sm transition placeholder:text-ink-400 focus:outline-none focus:ring-2 disabled:bg-surface-3 disabled:text-muted sm:text-sm';
 
 const controlState = (error) =>
   error
-    ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-    : 'border-ink-300 focus:border-brand-600 focus:ring-brand-300/60';
+    ? 'border-red-400 focus:border-red-500 focus:ring-red-500/30'
+    : 'border-line-strong focus:border-brand-600 focus:ring-brand-300/60';
 
 /** Label + control + hint/error, wired together for screen readers. */
 function Field({ id, label, hint, error, required, className, children }) {
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink-800">
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-fg-soft">
           {label}
-          {required && <span className="ml-0.5 text-red-600" aria-hidden="true">*</span>}
+          {required && <span className="ml-0.5 text-red-400" aria-hidden="true">*</span>}
         </label>
       )}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-red-600" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-red-400" role="alert">
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-500">
+          <p id={`${id}-hint`} className="mt-1.5 text-xs text-muted">
             {hint}
           </p>
         )
@@ -102,7 +102,7 @@ export function Select({ id, label, hint, error, required, options, placeholder,
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-ink-500" aria-hidden="true" />
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
       </div>
     </Field>
   );
@@ -114,10 +114,10 @@ export function Toggle({ checked, onChange, label, description, disabled }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <div>
-        <label htmlFor={id} className="text-sm font-medium text-ink-800">
+        <label htmlFor={id} className="text-sm font-medium text-fg-soft">
           {label}
         </label>
-        {description && <p className="text-xs text-ink-500">{description}</p>}
+        {description && <p className="text-xs text-muted">{description}</p>}
       </div>
       <button
         id={id}
@@ -128,7 +128,7 @@ export function Toggle({ checked, onChange, label, description, disabled }) {
         onClick={() => onChange(!checked)}
         className={clsx(
           'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-50',
-          checked ? 'bg-brand-500' : 'bg-ink-300',
+          checked ? 'bg-brand-500' : 'bg-line-strong',
         )}
       >
         <span

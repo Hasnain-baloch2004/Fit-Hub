@@ -11,18 +11,18 @@ import { FormattedText } from './FormattedText';
 function Message({ message, userName }) {
   const isUser = message.role === 'user';
   return (
-    <div className={clsx('flex gap-3', isUser && 'flex-row-reverse')}>
+    <div className={clsx('flex animate-fade-up gap-3', isUser && 'flex-row-reverse')}>
       {isUser ? (
         <Avatar name={userName} size="sm" />
       ) : (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink-950 text-brand-400">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-400/10 text-brand-400">
           <Bot className="size-4" aria-hidden="true" />
         </span>
       )}
       <div
         className={clsx(
           'max-w-[85%] rounded-2xl px-4 py-3',
-          isUser ? 'rounded-tr-sm bg-ink-950 text-sm text-white' : 'rounded-tl-sm border border-ink-200 bg-white',
+          isUser ? 'rounded-tr-sm bg-brand-400 text-sm text-ink-950' : 'rounded-tl-sm border border-line bg-surface',
         )}
       >
         {isUser ? <p className="whitespace-pre-wrap">{message.content}</p> : <FormattedText text={message.content} />}
@@ -75,11 +75,11 @@ export function ChatPanel({ conversationId, initialMessages = [], onConversation
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5" aria-live="polite">
         {messages.length === 0 && (
           <div className="py-8 text-center">
-            <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-ink-950 text-brand-400">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-brand-400/10 text-brand-400">
               <Bot className="size-6" aria-hidden="true" />
             </span>
-            <p className="mt-3 font-semibold text-ink-950">Ask your FitHub coach</p>
-            <p className="mt-1 text-sm text-ink-500">Training, nutrition, recovery — anything fitness.</p>
+            <p className="mt-3 font-semibold text-fg">Ask your FitHub coach</p>
+            <p className="mt-1 text-sm text-muted">Training, nutrition, recovery — anything fitness.</p>
             {suggestions.length > 0 && (
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {suggestions.map((suggestion) => (
@@ -87,7 +87,7 @@ export function ChatPanel({ conversationId, initialMessages = [], onConversation
                     key={suggestion}
                     type="button"
                     onClick={() => send(suggestion)}
-                    className="rounded-full border border-ink-200 bg-white px-3.5 py-2 text-sm text-ink-700 transition-colors hover:border-ink-950 hover:text-ink-950"
+                    className="rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-fg-soft transition-colors hover:border-brand-400 hover:text-fg"
                   >
                     {suggestion}
                   </button>
@@ -101,10 +101,10 @@ export function ChatPanel({ conversationId, initialMessages = [], onConversation
         ))}
         {sending && (
           <div className="flex gap-3">
-            <span className="flex size-8 items-center justify-center rounded-full bg-ink-950 text-brand-400">
+            <span className="flex size-8 items-center justify-center rounded-full bg-brand-400/10 text-brand-400">
               <Bot className="size-4" aria-hidden="true" />
             </span>
-            <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-ink-200 bg-white px-4 py-3" aria-label="Coach is typing">
+            <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-line bg-surface px-4 py-3" aria-label="Coach is typing">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-2 animate-bounce rounded-full bg-ink-400" style={{ animationDelay: `${i * 0.15}s` }} />
               ))}
@@ -119,7 +119,7 @@ export function ChatPanel({ conversationId, initialMessages = [], onConversation
           event.preventDefault();
           send(input);
         }}
-        className="flex items-end gap-2 border-t border-ink-100 bg-white p-3"
+        className="flex items-end gap-2 border-t border-line bg-surface p-3"
       >
         <label htmlFor="coach-message" className="sr-only">
           Message the coach
@@ -137,7 +137,7 @@ export function ChatPanel({ conversationId, initialMessages = [], onConversation
             }
           }}
           placeholder="Ask about workouts, meals, recovery…"
-          className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-ink-300 px-3.5 py-2.5 text-base focus:border-brand-600 focus:ring-2 focus:ring-brand-300/60 focus:outline-none sm:text-sm"
+          className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-line-strong px-3.5 py-2.5 text-base focus:border-brand-600 focus:ring-2 focus:ring-brand-300/60 focus:outline-none sm:text-sm"
         />
         <button
           type="submit"

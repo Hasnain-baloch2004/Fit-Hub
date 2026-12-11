@@ -9,6 +9,7 @@ import {
   ClipboardList,
   Crown,
   Dumbbell,
+  House,
   LayoutDashboard,
   Package,
   Receipt,
@@ -24,6 +25,7 @@ import {
 
 /** Main site navigation (desktop bar + mobile menu). */
 export const PUBLIC_NAV = [
+  { to: '/', label: 'Home', icon: House, description: 'Back to the start', end: true },
   { to: '/gyms', label: 'Gyms', icon: Building2, description: 'Partner gyms in your city' },
   { to: '/trainers', label: 'Trainers', icon: UserRound, description: 'Book certified coaches' },
   { to: '/shop', label: 'Shop', icon: ShoppingBag, description: 'Supplements & gear' },

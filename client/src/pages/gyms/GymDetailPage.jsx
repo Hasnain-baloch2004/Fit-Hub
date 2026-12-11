@@ -50,8 +50,8 @@ export default function GymDetailPage() {
             <Card title="Facilities">
               <ul className="grid gap-3 sm:grid-cols-2">
                 {gym.facilities.map((facility) => (
-                  <li key={facility} className="flex items-center gap-3 text-ink-700">
-                    <span className="flex size-6 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                  <li key={facility} className="flex items-center gap-3 text-fg-soft">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-brand-400/15 text-brand-300">
                       <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                     </span>
                     {facility}
@@ -63,7 +63,7 @@ export default function GymDetailPage() {
 
           <div>
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <h2 className="text-xl font-semibold text-ink-950">Trainers at {gym.name}</h2>
+              <h2 className="text-xl font-semibold text-fg">Trainers at {gym.name}</h2>
               {trainers.length > 0 && (
                 <Button to={`/trainers?gym=${gym._id}`} variant="secondary" size="sm">
                   Filter trainers by this gym
@@ -75,7 +75,7 @@ export default function GymDetailPage() {
                 <EmptyState icon={UserRound} title="No trainers here yet" description="Browse all trainers — many also coach online." action={<Button to="/trainers" variant="secondary">Browse trainers</Button>} />
               </Card>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="stagger grid gap-6 sm:grid-cols-2">
                 {trainers.map((trainer) => (
                   <TrainerCard key={trainer._id} trainer={{ ...trainer, gym }} />
                 ))}
@@ -91,13 +91,13 @@ export default function GymDetailPage() {
                 <li key={label} className="flex gap-3">
                   <Icon className="mt-0.5 size-5 shrink-0 text-ink-400" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-ink-500">{label}</p>
+                    <p className="text-xs font-medium text-muted">{label}</p>
                     {href ? (
-                      <a href={href} className="break-words text-ink-900 hover:text-brand-700">
+                      <a href={href} className="break-words text-fg hover:text-brand-400">
                         {value}
                       </a>
                     ) : (
-                      <p className="text-ink-900">{value}</p>
+                      <p className="text-fg">{value}</p>
                     )}
                   </div>
                 </li>
