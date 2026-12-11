@@ -30,7 +30,7 @@ export function ConfirmProvider({ children }) {
     <ConfirmContext.Provider value={confirm}>
       {children}
       <Modal open={Boolean(options)} onClose={() => close(false)} title={options?.title} size="sm">
-        {options?.message && <p className="text-sm leading-relaxed text-ink-600">{options.message}</p>}
+        {options?.message && <p className="text-sm leading-relaxed text-fg-soft">{options.message}</p>}
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="secondary" onClick={() => close(false)}>
             {options?.cancelLabel ?? 'Cancel'}

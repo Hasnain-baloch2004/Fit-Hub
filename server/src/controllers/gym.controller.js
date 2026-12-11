@@ -4,6 +4,7 @@ import { Trainer } from '../models/Trainer.js';
 import { ApiError } from '../utils/ApiError.js';
 import { imageUrl, removeImage } from '../utils/files.js';
 import { containsRegex, queryString } from '../utils/query.js';
+import { inactiveUserIds } from '../utils/visibility.js';
 
 /** GET /api/gyms?city=&search=&scope=all */
 export async function listGyms(req, res) {
@@ -15,10 +16,11 @@ export async function listGyms(req, res) {
   if (city) filter.city = containsRegex(city);
   if (search) filter.$or = [{ name: containsRegex(search) }, { address: containsRegex(search) }];
 
+  const hiddenTrainers = await inactiveUserIds('trainer');
   const [gyms, trainerCounts] = await Promise.all([
     Gym.find(filter).sort({ name: 1 }).lean(),
     Trainer.aggregate([
-      { $match: { isApproved: true, gym: { $ne: null } } },
+      { $match: { isApproved: true, gym: { $ne: null }, user: { $nin: hiddenTrainers } } },
       { $group: { _id: '$gym', count: { $sum: 1 } } },
     ]),
   ]);
@@ -38,7 +40,11 @@ export async function getGym(req, res) {
   const gym = await Gym.findById(req.params.id);
   if (!gym || (!gym.isActive && !isAdmin(req))) throw ApiError.notFound('Gym not found');
 
-  const trainers = await Trainer.find({ gym: gym._id, isApproved: true })
+  const trainers = await Trainer.find({
+    gym: gym._id,
+    isApproved: true,
+    user: { $nin: await inactiveUserIds('trainer') },
+  })
     .populate('user', 'name')
     .sort({ 'rating.average': -1 });
 
@@ -58,11 +64,10 @@ export async function updateGym(req, res) {
   if (!gym) throw ApiError.notFound('Gym not found');
 
   Object.assign(gym, req.body);
-  if (req.file) {
-    await removeImage(gym.image);
-    gym.image = imageUrl(req.file.filename);
-  }
+  const oldImage = gym.image;
+  if (req.file) gym.image = imageUrl(req.file.filename);
   await gym.save();
+  if (req.file) await removeImage(oldImage);
   res.json({ gym });
 }
 

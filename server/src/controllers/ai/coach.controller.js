@@ -132,7 +132,7 @@ export async function saveProfile(req, res) {
   const profile = await FitnessProfile.findOneAndUpdate(
     { user: req.user._id },
     { ...req.body, user: req.user._id },
-    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
+    { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true },
   );
   res.json({ profile, assessment: fullAssessment(profile) });
 }

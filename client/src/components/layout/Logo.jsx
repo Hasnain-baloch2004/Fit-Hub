@@ -8,8 +8,8 @@ export function Logo({ dark = true, className }) {
       <span className="flex size-9 items-center justify-center rounded-lg bg-brand-400 text-ink-950">
         <Dumbbell className="size-5" aria-hidden="true" />
       </span>
-      <span className={clsx('font-display text-2xl font-bold tracking-wide uppercase', dark ? 'text-white' : 'text-ink-950')}>
-        Fit<span className={dark ? 'text-brand-400' : 'text-brand-600'}>Hub</span>
+      <span className={clsx('font-display text-2xl font-bold tracking-wide uppercase', dark ? 'text-white' : 'text-fg')}>
+        Fit<span className={dark ? 'text-brand-400' : 'text-brand-400'}>Hub</span>
       </span>
     </Link>
   );

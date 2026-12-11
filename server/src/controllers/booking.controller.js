@@ -4,6 +4,7 @@ import { Subscription } from '../models/Subscription.js';
 import { Trainer } from '../models/Trainer.js';
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
+import { withLock } from '../utils/lock.js';
 
 const HOUR = 60 * 60 * 1000;
 const MAX_DAYS_AHEAD = 90;
@@ -34,24 +35,26 @@ export async function createBooking(req, res) {
   }
 
   const end = new Date(start.getTime() + durationHours * HOUR);
-  const clash = await Booking.exists({
-    trainer: trainer._id,
-    status: { $in: ['pending', 'confirmed'] },
-    sessionDate: { $lt: end },
-    sessionEnd: { $gt: start },
-  });
-  if (clash) throw ApiError.conflict('The trainer is already booked at that time. Please pick another slot.');
+  const booking = await withLock(`trainer:${trainer._id}`, async () => {
+    const clash = await Booking.exists({
+      trainer: trainer._id,
+      status: { $in: ['pending', 'confirmed'] },
+      sessionDate: { $lt: end },
+      sessionEnd: { $gt: start },
+    });
+    if (clash) throw ApiError.conflict('The trainer is already booked at that time. Please pick another slot.');
 
-  const booking = await Booking.create({
-    customer: req.user._id,
-    trainer: trainer._id,
-    sessionDate: start,
-    sessionEnd: end,
-    durationHours,
-    mode,
-    hourlyRate: trainer.hourlyRate,
-    totalCost: trainer.hourlyRate * durationHours,
-    notes,
+    return Booking.create({
+      customer: req.user._id,
+      trainer: trainer._id,
+      sessionDate: start,
+      sessionEnd: end,
+      durationHours,
+      mode,
+      hourlyRate: trainer.hourlyRate,
+      totalCost: trainer.hourlyRate * durationHours,
+      notes,
+    });
   });
   res.status(201).json({ booking });
 }

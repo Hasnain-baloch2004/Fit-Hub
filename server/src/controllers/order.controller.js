@@ -87,7 +87,13 @@ export async function updateOrderStatus(req, res) {
 
   changed.forEach((item) => (item.status = status));
   await order.save();
-  if (status === 'cancelled') await restock(changed);
+  if (status === 'cancelled') {
+    await restock(changed);
+    // Nothing left of the order: give the coupon use back.
+    if (order.status === 'cancelled' && order.couponCode) {
+      await Coupon.updateOne({ code: order.couponCode }, { $inc: { usedCount: -1 } });
+    }
+  }
 
   await order.populate('user', 'name email');
   res.json({ order: seller ? toSellerView(order, seller._id) : order });

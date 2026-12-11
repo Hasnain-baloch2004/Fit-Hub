@@ -19,7 +19,7 @@ import { subscriptionService } from '../../services/subscription.service';
 function PaymentMethodPicker({ value, onChange, error }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-ink-800">1. Send payment to</legend>
+      <legend className="mb-2 text-sm font-medium text-fg-soft">1. Send payment to</legend>
       <div className="grid gap-3 sm:grid-cols-3">
         {PAYMENT_METHODS.map((method) => {
           const selected = value === method.value;
@@ -28,13 +28,13 @@ function PaymentMethodPicker({ value, onChange, error }) {
               key={method.value}
               className={clsx(
                 'relative cursor-pointer rounded-xl border-2 p-4 transition-colors',
-                selected ? 'border-ink-950 bg-ink-50' : 'border-ink-200 hover:border-ink-400',
+                selected ? 'border-brand-400 bg-brand-400/10' : 'border-line hover:border-line-strong',
               )}
             >
               <input type="radio" name="paymentMethod" value={method.value} checked={selected} onChange={() => onChange(method.value)} className="sr-only" />
-              <span className="font-semibold text-ink-950">{method.label}</span>
+              <span className="font-semibold text-fg">{method.label}</span>
               {selected && (
-                <span className="absolute top-3 right-3 flex size-5 items-center justify-center rounded-full bg-ink-950 text-white">
+                <span className="absolute top-3 right-3 flex size-5 items-center justify-center rounded-full bg-brand-400 text-ink-950">
                   <Check className="size-3.5" aria-hidden="true" />
                 </span>
               )}
@@ -42,7 +42,7 @@ function PaymentMethodPicker({ value, onChange, error }) {
           );
         })}
       </div>
-      {error && <p className="mt-1.5 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-sm text-red-400">{error}</p>}
     </fieldset>
   );
 }
@@ -96,7 +96,7 @@ export default function SubscribePage() {
       <Button to="/membership" variant="ghost" size="sm" icon={ArrowLeft} className="-ml-3">
         All plans
       </Button>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-950">Join the {data.name} plan</h1>
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-fg">Join the {data.name} plan</h1>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-6">
@@ -125,8 +125,8 @@ export default function SubscribePage() {
                 <PaymentMethodPicker value={form.values.paymentMethod} onChange={(v) => form.setValue('paymentMethod', v)} error={form.errors.paymentMethod} />
                 <AccountDetails method={form.values.paymentMethod} amount={data.price} />
 
-                <div className="space-y-4 border-t border-ink-100 pt-6">
-                  <p className="text-sm font-medium text-ink-800">2. Confirm your payment</p>
+                <div className="space-y-4 border-t border-line pt-6">
+                  <p className="text-sm font-medium text-fg-soft">2. Confirm your payment</p>
                   <Input label="Transaction ID" required placeholder="e.g. 48213377" hint="Shown on your payment confirmation" {...form.register('transactionId')} />
                   <ImageUpload
                     label="Payment receipt"

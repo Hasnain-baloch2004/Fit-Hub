@@ -52,11 +52,11 @@ export default function AccountMembershipPage() {
             <TBody>
               {subscriptions.map((s) => (
                 <tr key={s._id}>
-                  <Td className="font-medium text-ink-900">{s.planSnapshot.name}</Td>
+                  <Td className="font-medium text-fg">{s.planSnapshot.name}</Td>
                   <Td>
                     <StatusBadge status={displayStatus(s)} />
                     {s.status === 'rejected' && s.rejectionReason && (
-                      <p className="mt-1 max-w-xs text-xs whitespace-normal text-red-700">{s.rejectionReason}</p>
+                      <p className="mt-1 max-w-xs text-xs whitespace-normal text-red-400">{s.rejectionReason}</p>
                     )}
                   </Td>
                   <Td className="whitespace-nowrap">
@@ -64,7 +64,7 @@ export default function AccountMembershipPage() {
                   </Td>
                   <Td className="whitespace-nowrap">
                     {PAYMENT_LABEL[s.paymentMethod]}
-                    <span className="block font-mono text-xs text-ink-500">{s.transactionId}</span>
+                    <span className="block font-mono text-xs text-muted">{s.transactionId}</span>
                   </Td>
                   <Td align="right" className="whitespace-nowrap">
                     {formatPKR(s.planSnapshot.price)}
@@ -74,7 +74,7 @@ export default function AccountMembershipPage() {
                       href={subscriptionService.receiptUrl(s._id)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-ink-700 hover:text-brand-700"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-fg-soft hover:text-brand-400"
                     >
                       View <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>

@@ -37,8 +37,8 @@ const CONFIG = {
 function TrainerFields({ form }) {
   const gyms = useQuery({ queryKey: ['gyms', {}], queryFn: () => gymService.list() });
   return (
-    <fieldset className="space-y-4 border-t border-ink-100 pt-6">
-      <legend className="pb-2 text-sm font-semibold text-ink-950">Coaching profile</legend>
+    <fieldset className="space-y-4 border-t border-line pt-6">
+      <legend className="pb-2 text-sm font-semibold text-fg">Coaching profile</legend>
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Specialization" required placeholder="e.g. Strength & Conditioning" {...form.register('specialization')} />
         <Select
@@ -65,8 +65,8 @@ function TrainerFields({ form }) {
 
 function SellerFields({ form }) {
   return (
-    <fieldset className="space-y-4 border-t border-ink-100 pt-6">
-      <legend className="pb-2 text-sm font-semibold text-ink-950">Business details</legend>
+    <fieldset className="space-y-4 border-t border-line pt-6">
+      <legend className="pb-2 text-sm font-semibold text-fg">Business details</legend>
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Business name" required {...form.register('businessName')} />
         <Input label="Business phone" type="tel" required {...form.register('businessPhone')} />
@@ -130,12 +130,12 @@ export default function RegisterFormPage() {
       </form>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link to="/register" className="inline-flex items-center gap-1.5 text-ink-600 hover:text-ink-950">
+        <Link to="/register" className="inline-flex items-center gap-1.5 text-fg-soft hover:text-fg">
           <ArrowLeft className="size-4" aria-hidden="true" /> Other account types
         </Link>
-        <span className="text-ink-600">
+        <span className="text-fg-soft">
           Have an account?{' '}
-          <Link to="/login" className="font-semibold text-ink-950 underline-offset-4 hover:underline">
+          <Link to="/login" className="font-semibold text-fg underline-offset-4 hover:underline">
             Log in
           </Link>
         </span>

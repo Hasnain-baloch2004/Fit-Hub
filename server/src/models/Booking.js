@@ -16,7 +16,7 @@ const bookingSchema = new mongoose.Schema(
     status: { type: String, enum: BOOKING_STATUS, default: 'pending' },
     isReviewed: { type: Boolean, default: false },
   },
-  { timestamps: true },
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 bookingSchema.index({ trainer: 1, sessionDate: 1 });

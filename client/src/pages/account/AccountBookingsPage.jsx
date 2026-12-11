@@ -65,7 +65,7 @@ export default function AccountBookingsPage() {
           action={<Button to="/trainers" variant="secondary">Browse trainers</Button>}
         />
       ) : (
-        <div className="space-y-4">
+        <div className="stagger space-y-4">
           {shown.map((booking) => (
             <BookingCard
               key={booking._id}

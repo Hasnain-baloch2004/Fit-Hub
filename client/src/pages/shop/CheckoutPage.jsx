@@ -23,7 +23,7 @@ function useCoupon(subtotal) {
   const query = useQuery({
     queryKey: ['coupon', code, subtotal],
     queryFn: () => couponService.validate(code, subtotal),
-    enabled: Boolean(code),
+    enabled: Boolean(code) && subtotal > 0,
     retry: false,
   });
   return {
@@ -42,12 +42,12 @@ function CouponBox({ coupon }) {
 
   if (coupon.isValid) {
     return (
-      <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm text-emerald-800">
+      <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+        <p className="flex items-center gap-2 text-sm text-emerald-300">
           <Check className="size-4" aria-hidden="true" />
           <span className="font-mono font-semibold">{coupon.code}</span> applied
         </p>
-        <button type="button" onClick={coupon.remove} className="flex size-9 items-center justify-center rounded-lg text-emerald-800 hover:bg-emerald-100" aria-label="Remove coupon">
+        <button type="button" onClick={coupon.remove} className="flex size-9 items-center justify-center rounded-lg text-emerald-300 hover:bg-emerald-500/10" aria-label="Remove coupon">
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink-950">Checkout</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-fg">Checkout</h1>
 
       <form onSubmit={handleSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
         <div className="space-y-6">
@@ -131,20 +131,20 @@ export default function CheckoutPage() {
           </Card>
 
           <Card title="Payment">
-            <div className="flex items-center gap-4 rounded-xl border-2 border-ink-950 p-4">
-              <Banknote className="size-6 text-ink-700" aria-hidden="true" />
+            <div className="flex items-center gap-4 rounded-xl border-2 border-brand-400 bg-brand-400/5 p-4">
+              <Banknote className="size-6 text-fg-soft" aria-hidden="true" />
               <div className="flex-1">
-                <p className="font-medium text-ink-950">Cash on delivery</p>
-                <p className="text-sm text-ink-500">Pay the courier when your order arrives.</p>
+                <p className="font-medium text-fg">Cash on delivery</p>
+                <p className="text-sm text-muted">Pay the courier when your order arrives.</p>
               </div>
-              <span className="flex size-6 items-center justify-center rounded-full bg-ink-950 text-white">
+              <span className="flex size-6 items-center justify-center rounded-full bg-brand-400 text-ink-950">
                 <Check className="size-4" aria-hidden="true" />
               </span>
             </div>
           </Card>
 
           <Card title={`Items (${lines.length})`}>
-            <ul className="-my-3 divide-y divide-ink-100">
+            <ul className="-my-3 divide-y divide-line">
               {lines.map((line) => (
                 <OrderItemRow key={line.productId} item={{ ...line, _id: line.productId }} showStatus={false} />
               ))}
@@ -158,7 +158,7 @@ export default function CheckoutPage() {
             <Button type="submit" size="lg" className="w-full" loading={placeOrder.isPending} icon={Lock}>
               Place order
             </Button>
-            <p className="mt-3 text-center text-xs text-ink-500">Stock and prices are confirmed when you place the order.</p>
+            <p className="mt-3 text-center text-xs text-muted">Stock and prices are confirmed when you place the order.</p>
           </OrderSummary>
         </aside>
       </form>

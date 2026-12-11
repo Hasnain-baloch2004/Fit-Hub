@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
+import { env } from '../config/env.js';
 import { AIConversation } from '../models/AIConversation.js';
 import { AIUsageLog } from '../models/AIUsageLog.js';
 import { BodyProgress } from '../models/BodyProgress.js';
@@ -72,6 +73,10 @@ async function createUser({ name, email, phone }, role) {
 }
 
 async function seed() {
+  // Seeding deletes everything and creates accounts with public demo passwords.
+  if (env.isProduction && !process.argv.includes('--force')) {
+    throw new Error('Refusing to seed a production database. Add --force only if you really mean it.');
+  }
   await connectDB();
   await resetDatabase();
 
@@ -85,9 +90,9 @@ async function seed() {
 
   // Trainers
   const trainers = {};
-  for (const { key, name, email, phone, gym, pending, ...profile } of data.trainers) {
+  for (const { key, name, email, phone, gym, pending, image, ...profile } of data.trainers) {
     const user = await createUser({ name, email, phone }, 'trainer');
-    trainers[key] = await Trainer.create({ ...profile, user: user._id, gym: gyms[gym]._id, isApproved: !pending });
+    trainers[key] = await Trainer.create({ ...profile, user: user._id, gym: gyms[gym]._id, isApproved: !pending, image: await seedImage(image) });
   }
 
   // Sellers & products

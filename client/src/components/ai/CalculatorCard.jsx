@@ -9,10 +9,10 @@ import { ACTIVITY_OPTIONS, GOAL_OPTIONS, SEX_OPTIONS } from './options';
 
 function Result({ label, value, hint }) {
   return (
-    <div className="rounded-xl bg-ink-50 p-4">
-      <p className="text-xs font-medium text-ink-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-ink-950">{value}</p>
-      {hint && <p className="text-xs text-ink-500">{hint}</p>}
+    <div className="rounded-xl bg-surface-2 p-4">
+      <p className="text-xs font-medium text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-semibold text-fg">{value}</p>
+      {hint && <p className="text-xs text-muted">{hint}</p>}
     </div>
   );
 }
@@ -44,7 +44,7 @@ export function CalculatorCard() {
       </form>
 
       {result && (
-        <div className="mt-6 space-y-4 border-t border-ink-100 pt-6" aria-live="polite">
+        <div className="mt-6 space-y-4 border-t border-line pt-6" aria-live="polite">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Result label="BMI" value={result.bmi.value} hint={result.bmi.category} />
             <Result label="BMR (at rest)" value={`${result.bmr.toLocaleString()} kcal`} />
@@ -58,7 +58,7 @@ export function CalculatorCard() {
               Protein {result.protein} g · Carbs {result.carbs} g · Fat {result.fat} g
             </p>
           </div>
-          <p className="text-xs text-ink-500">Estimates based on the Mifflin–St Jeor equation. They are a starting point, not medical advice.</p>
+          <p className="text-xs text-muted">Estimates based on the Mifflin–St Jeor equation. They are a starting point, not medical advice.</p>
         </div>
       )}
     </Card>

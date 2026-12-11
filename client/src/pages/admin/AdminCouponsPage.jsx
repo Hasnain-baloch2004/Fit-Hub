@@ -88,10 +88,10 @@ export default function AdminCouponsPage() {
             <TBody>
               {data.map((coupon) => (
                 <tr key={coupon._id}>
-                  <Td className="font-mono font-semibold text-ink-950">{coupon.code}</Td>
+                  <Td className="font-mono font-semibold text-fg">{coupon.code}</Td>
                   <Td className="whitespace-nowrap">
                     {coupon.discountPercentage}%
-                    {coupon.maxDiscountAmount && <span className="block text-xs text-ink-500">max {formatPKR(coupon.maxDiscountAmount)}</span>}
+                    {coupon.maxDiscountAmount && <span className="block text-xs text-muted">max {formatPKR(coupon.maxDiscountAmount)}</span>}
                   </Td>
                   <Td align="right" className="whitespace-nowrap">
                     {coupon.minOrderAmount ? formatPKR(coupon.minOrderAmount) : '—'}

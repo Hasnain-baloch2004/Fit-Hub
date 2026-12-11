@@ -108,7 +108,7 @@ export default function TrainersPage() {
             action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>}
           />
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {trainers.data.map((trainer) => (
               <TrainerCard key={trainer._id} trainer={trainer} />
             ))}

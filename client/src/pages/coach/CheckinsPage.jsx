@@ -19,7 +19,7 @@ import { aiService } from '../../services/ai.service';
 function Choice({ label, options, value, onChange }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-ink-800">{label}</legend>
+      <legend className="mb-2 text-sm font-medium text-fg-soft">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <button
@@ -29,7 +29,7 @@ function Choice({ label, options, value, onChange }) {
             onClick={() => onChange(option.value)}
             className={clsx(
               'h-10 min-w-12 rounded-lg border px-4 text-sm font-medium transition-colors',
-              value === option.value ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-200 bg-white text-ink-700 hover:border-ink-400',
+              value === option.value ? 'border-brand-400 bg-brand-400 text-ink-950' : 'border-line bg-surface text-fg-soft hover:border-line-strong',
             )}
           >
             {option.label}
@@ -103,10 +103,10 @@ function Checkins() {
       <div className="space-y-6">
         <Card>
           <div className="flex gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-950 text-brand-400">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-400/10 text-brand-400">
               <Bot className="size-5" aria-hidden="true" />
             </span>
-            <p className="pt-2 text-ink-800">{checkin.prompt}</p>
+            <p className="pt-2 text-fg-soft">{checkin.prompt}</p>
           </div>
         </Card>
 
@@ -132,16 +132,16 @@ function Checkins() {
         {!history.data?.some((c) => c.status === 'completed') ? (
           <EmptyState icon={ClipboardCheck} title="No check-ins yet" className="py-6" />
         ) : (
-          <ul className="divide-y divide-ink-100">
+          <ul className="divide-y divide-line">
             {history.data
               .filter((c) => c.status === 'completed')
               .map((c) => (
                 <li key={c._id} className="py-3 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-ink-900">{formatDate(c.date)}</span>
+                    <span className="text-sm font-medium text-fg">{formatDate(c.date)}</span>
                     <StatusBadge status={c.workoutDone ? 'completed' : 'pending'} />
                   </div>
-                  <p className="mt-1 text-xs text-ink-500">
+                  <p className="mt-1 text-xs text-muted">
                     Diet {c.dietFollowed} · sleep {c.sleepHours} h · energy {c.energyLevel}/5 · water {(c.waterMl / 1000).toFixed(1)} L
                   </p>
                 </li>

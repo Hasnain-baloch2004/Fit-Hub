@@ -15,6 +15,7 @@ export const gyms = [
   },
   {
     key: 'elite',
+    image: 'gym-elite.jpg',
     name: 'Elite Fitness Center',
     description: 'Premium fitness center with personal training services, an indoor heated pool and a calm recovery area.',
     address: 'Shahrah-e-Faisal, PECHS',
@@ -26,6 +27,7 @@ export const gyms = [
   },
   {
     key: 'flex',
+    image: 'gym-flex.jpg',
     name: 'Flex Gym & Spa',
     description: 'Complete wellness destination combining a CrossFit box, a full gym floor and spa services under one roof.',
     address: 'Jinnah Avenue, Blue Area',
@@ -37,6 +39,7 @@ export const gyms = [
   },
   {
     key: 'iron',
+    image: 'gym-iron.jpg',
     name: 'Iron Temple',
     description: 'A no-nonsense strength gym built for lifters, with competition platforms, calibrated plates and strongman gear.',
     address: 'Phase 5, DHA',
@@ -48,6 +51,7 @@ export const gyms = [
   },
   {
     key: 'corezone',
+    image: 'gym-corezone.jpg',
     name: 'CoreZone Studio',
     description: 'Boutique studio for Pilates, yoga and mobility work, with small classes and expert instructors.',
     address: 'Block 4, Clifton',
@@ -59,6 +63,7 @@ export const gyms = [
   },
   {
     key: 'summit',
+    image: 'gym-summit.jpg',
     name: 'Summit Athletics',
     description: 'Athletic performance center with a boxing ring, indoor turf and conditioning programs for every level.',
     address: 'Phase 7, Bahria Town',
@@ -73,6 +78,7 @@ export const gyms = [
 export const trainers = [
   {
     key: 'ahmad',
+    image: 'trainer-ahmad.jpg',
     name: 'Ahmad Khan',
     email: 'ahmad@fithub.com',
     phone: '+92 300 1234567',
@@ -85,6 +91,7 @@ export const trainers = [
   },
   {
     key: 'sara',
+    image: 'trainer-sara.jpg',
     name: 'Sara Ahmed',
     email: 'sara@fithub.com',
     phone: '+92 301 9876543',
@@ -97,6 +104,7 @@ export const trainers = [
   },
   {
     key: 'hassan',
+    image: 'trainer-hassan.jpg',
     name: 'Hassan Ali',
     email: 'hassan@fithub.com',
     phone: '+92 302 5555555',
@@ -109,6 +117,7 @@ export const trainers = [
   },
   {
     key: 'fatima',
+    image: 'trainer-fatima.jpg',
     name: 'Fatima Sheikh',
     email: 'fatima@fithub.com',
     phone: '+92 303 7777777',
@@ -121,6 +130,7 @@ export const trainers = [
   },
   {
     key: 'ali',
+    image: 'trainer-ali.jpg',
     name: 'Ali Raza',
     email: 'ali@fithub.com',
     phone: '+92 304 8888888',
@@ -133,6 +143,7 @@ export const trainers = [
   },
   {
     key: 'usman',
+    image: 'trainer-usman.jpg',
     name: 'Usman Tariq',
     email: 'usman@fithub.com',
     phone: '+92 305 1112223',
@@ -179,18 +190,18 @@ export const sellers = [
 
 export const products = [
   { key: 'whey', seller: 'fitstore', name: 'Whey Protein Powder (2 lb)', category: 'supplement', price: 8500, stock: 50, image: 'whey-protein.jpg', description: 'Premium whey protein with 24 g of protein per serving for muscle building and faster recovery. Mixes smoothly in water or milk.' },
-  { key: 'preworkout', seller: 'fitstore', name: 'Pre-Workout Booster', category: 'supplement', price: 4500, stock: 30, description: 'Energy and focus formula with caffeine, beta-alanine and citrulline to power you through intense training sessions.' },
-  { key: 'creatine', seller: 'fitstore', name: 'Creatine Monohydrate 300 g', category: 'supplement', price: 3800, stock: 40, description: 'Micronised creatine monohydrate to support strength, power output and lean muscle gains. Unflavoured, 60 servings.' },
-  { key: 'bcaa', seller: 'fitstore', name: 'BCAA Recovery Drink', category: 'supplement', price: 3200, stock: 8, description: 'Branched-chain amino acids in a 2:1:1 ratio with electrolytes to reduce soreness and keep you hydrated.' },
-  { key: 'yogamat', seller: 'fitstore', name: 'Yoga Mat Premium', category: 'accessory', price: 3500, stock: 100, description: 'Non-slip 6 mm premium yoga mat with alignment lines. Comfortable for yoga, Pilates and floor workouts.' },
-  { key: 'shaker', seller: 'fitstore', name: 'Shaker Bottle 700 ml', category: 'accessory', price: 900, stock: 120, description: 'Leak-proof shaker bottle with a stainless mixing ball and a storage compartment for powders.' },
-  { key: 'tshirt', seller: 'fitstore', name: 'Dri-Fit Training T-Shirt', category: 'apparel', price: 2200, stock: 60, description: 'Lightweight, breathable training tee that wicks sweat and dries fast. Athletic fit, available in black.' },
-  { key: 'dumbbells', seller: 'ironsupply', name: 'Adjustable Dumbbells (2 × 24 kg)', category: 'equipment', price: 15000, stock: 20, description: 'Space-saving adjustable dumbbells that replace 15 pairs of weights. Quick-change dial from 2.5 kg to 24 kg.' },
-  { key: 'bands', seller: 'ironsupply', name: 'Resistance Bands Set', category: 'equipment', price: 2800, stock: 75, description: 'Five stackable latex bands with handles, ankle straps and a door anchor for a full-body home workout.' },
-  { key: 'kettlebell', seller: 'ironsupply', name: 'Cast Iron Kettlebell 16 kg', category: 'equipment', price: 6500, stock: 15, description: 'Single-piece cast iron kettlebell with a wide, smooth handle for swings, cleans and goblet squats.' },
-  { key: 'belt', seller: 'ironsupply', name: 'Leather Weightlifting Belt', category: 'accessory', price: 4200, stock: 25, description: '10 mm genuine leather lifting belt with a steel buckle for core support during heavy squats and deadlifts.' },
-  { key: 'straps', seller: 'ironsupply', name: 'Lifting Straps', category: 'accessory', price: 1200, stock: 0, description: 'Padded cotton lifting straps that improve grip on heavy pulls so your back works harder than your hands.' },
-  { key: 'jumprope', seller: 'ironsupply', name: 'Speed Jump Rope', category: 'equipment', price: 1500, stock: 5, description: 'Adjustable steel-cable speed rope with ball-bearing handles for double-unders and conditioning work.' },
+  { key: 'preworkout', image: 'product-preworkout.jpg', seller: 'fitstore', name: 'Pre-Workout Booster', category: 'supplement', price: 4500, stock: 30, description: 'Energy and focus formula with caffeine, beta-alanine and citrulline to power you through intense training sessions.' },
+  { key: 'creatine', image: 'product-creatine.jpg', seller: 'fitstore', name: 'Creatine Monohydrate 300 g', category: 'supplement', price: 3800, stock: 40, description: 'Micronised creatine monohydrate to support strength, power output and lean muscle gains. Unflavoured, 60 servings.' },
+  { key: 'bcaa', image: 'product-bcaa.jpg', seller: 'fitstore', name: 'BCAA Recovery Drink', category: 'supplement', price: 3200, stock: 8, description: 'Branched-chain amino acids in a 2:1:1 ratio with electrolytes to reduce soreness and keep you hydrated.' },
+  { key: 'yogamat', image: 'product-yogamat.jpg', seller: 'fitstore', name: 'Yoga Mat Premium', category: 'accessory', price: 3500, stock: 100, description: 'Non-slip 6 mm premium yoga mat with alignment lines. Comfortable for yoga, Pilates and floor workouts.' },
+  { key: 'shaker', image: 'product-shaker.jpg', seller: 'fitstore', name: 'Shaker Bottle 700 ml', category: 'accessory', price: 900, stock: 120, description: 'Leak-proof shaker bottle with a stainless mixing ball and a storage compartment for powders.' },
+  { key: 'tshirt', image: 'product-tshirt.jpg', seller: 'fitstore', name: 'Dri-Fit Training T-Shirt', category: 'apparel', price: 2200, stock: 60, description: 'Lightweight, breathable training tee that wicks sweat and dries fast. Athletic fit, available in black.' },
+  { key: 'dumbbells', image: 'product-dumbbells.jpg', seller: 'ironsupply', name: 'Adjustable Dumbbells (2 × 24 kg)', category: 'equipment', price: 15000, stock: 20, description: 'Space-saving adjustable dumbbells that replace 15 pairs of weights. Quick-change dial from 2.5 kg to 24 kg.' },
+  { key: 'bands', image: 'product-bands.jpg', seller: 'ironsupply', name: 'Resistance Bands Set', category: 'equipment', price: 2800, stock: 75, description: 'Five stackable latex bands with handles, ankle straps and a door anchor for a full-body home workout.' },
+  { key: 'kettlebell', image: 'product-kettlebell.jpg', seller: 'ironsupply', name: 'Cast Iron Kettlebell 16 kg', category: 'equipment', price: 6500, stock: 15, description: 'Single-piece cast iron kettlebell with a wide, smooth handle for swings, cleans and goblet squats.' },
+  { key: 'belt', image: 'product-belt.jpg', seller: 'ironsupply', name: 'Leather Weightlifting Belt', category: 'accessory', price: 4200, stock: 25, description: '10 mm genuine leather lifting belt with a steel buckle for core support during heavy squats and deadlifts.' },
+  { key: 'straps', image: 'product-straps.jpg', seller: 'ironsupply', name: 'Lifting Straps', category: 'accessory', price: 1200, stock: 0, description: 'Padded cotton lifting straps that improve grip on heavy pulls so your back works harder than your hands.' },
+  { key: 'jumprope', image: 'product-rope.jpg', seller: 'ironsupply', name: 'Speed Jump Rope', category: 'equipment', price: 1500, stock: 5, description: 'Adjustable steel-cable speed rope with ball-bearing handles for double-unders and conditioning work.' },
 ];
 
 const coreFeatures = ['Access to all partner gyms', 'Unlimited gym visits', 'Book personal trainers'];

@@ -25,7 +25,7 @@ export async function createCoupon(req, res) {
 }
 
 export async function updateCoupon(req, res) {
-  const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+  const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
   if (!coupon) throw ApiError.notFound('Coupon not found');
   res.json({ coupon });
 }

@@ -24,7 +24,7 @@ function ReviewForm({ booking, onDone }) {
       className="space-y-5"
     >
       <div>
-        <p className="mb-2 text-sm font-medium text-ink-800">Your rating</p>
+        <p className="mb-2 text-sm font-medium text-fg-soft">Your rating</p>
         <StarInput value={form.values.rating} onChange={(rating) => form.setValue('rating', rating)} />
       </div>
       <Textarea label="Comment (optional)" rows={4} maxLength={500} placeholder="How was your session?" {...form.register('comment')} />

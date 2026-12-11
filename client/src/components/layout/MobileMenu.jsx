@@ -26,13 +26,14 @@ export function MobileMenu({ open, onClose }) {
   if (!open) return null;
 
   return (
-    <div id="mobile-menu" className="fixed inset-0 z-30 flex animate-fade-up flex-col bg-ink-950 px-4 pt-nav pb-6 md:hidden">
+    <div id="mobile-menu" className="fixed inset-0 z-30 flex animate-fade-up flex-col bg-ink-950 px-4 pt-nav pb-6 lg:hidden">
       <nav aria-label="Mobile" className="mt-4 flex-1 overflow-y-auto">
-        <ul className="space-y-2">
-          {PUBLIC_NAV.map(({ to, label, description, icon: Icon }) => (
+        <ul className="stagger space-y-2">
+          {PUBLIC_NAV.map(({ to, label, description, icon: Icon, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
+                end={end}
                 className={({ isActive }) =>
                   clsx(
                     'flex items-center gap-4 rounded-2xl border p-4 transition-colors',
@@ -47,7 +48,7 @@ export function MobileMenu({ open, onClose }) {
                   <span className="block font-display text-2xl leading-tight font-bold text-white uppercase">{label}</span>
                   <span className="block text-sm text-ink-400">{description}</span>
                 </span>
-                <ChevronRight className="size-5 text-ink-500" aria-hidden="true" />
+                <ChevronRight className="size-5 text-muted" aria-hidden="true" />
               </NavLink>
             </li>
           ))}

@@ -75,13 +75,13 @@ function BookingForm({ trainer, onDone }) {
       </div>
       <Textarea label="Notes for the trainer" rows={3} placeholder="Goals, injuries, anything they should know…" {...form.register('notes')} />
 
-      <div className="flex items-center justify-between rounded-xl bg-ink-50 px-4 py-3">
-        <span className="text-sm text-ink-600">
+      <div className="flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3">
+        <span className="text-sm text-fg-soft">
           {formatPKR(trainer.hourlyRate)} × {hours} hour{hours > 1 ? 's' : ''}
         </span>
-        <span className="text-lg font-semibold text-ink-950">{formatPKR(trainer.hourlyRate * hours)}</span>
+        <span className="text-lg font-semibold text-fg">{formatPKR(trainer.hourlyRate * hours)}</span>
       </div>
-      <p className="text-xs text-ink-500">Pay the trainer directly at the session. You can cancel any time before it starts.</p>
+      <p className="text-xs text-muted">Pay the trainer directly at the session. You can cancel any time before it starts.</p>
 
       <Button type="submit" size="lg" className="w-full" icon={CalendarCheck} loading={booking.isPending}>
         Request session

@@ -39,7 +39,7 @@ function ScanFlow({ date, defaultMeal, onDone }) {
         <Button icon={ScanLine} className="w-full" size="lg" disabled={!file} loading={scan.isPending} onClick={() => scan.mutate(file)}>
           {scan.isPending ? 'Analysing your meal…' : 'Analyse photo'}
         </Button>
-        <p className="text-xs text-ink-500">Your photo is only used for this analysis and is not stored.</p>
+        <p className="text-xs text-muted">Your photo is only used for this analysis and is not stored.</p>
       </div>
     );
   }
@@ -64,7 +64,7 @@ function ScanFlow({ date, defaultMeal, onDone }) {
       </Alert>
       <ul className="space-y-3">
         {items.map((item, index) => (
-          <li key={index} className="rounded-xl border border-ink-200 p-3">
+          <li key={index} className="rounded-xl border border-line p-3">
             <div className="flex items-start gap-3">
               <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[1fr_110px]">
                 <Input aria-label="Food name" value={item.name} onChange={(e) => update(index, { name: e.target.value })} />
@@ -72,8 +72,8 @@ function ScanFlow({ date, defaultMeal, onDone }) {
               </div>
               <IconButton icon={Trash2} size="sm" variant="danger-ghost" label={`Remove ${item.name}`} onClick={() => setItems((c) => c.filter((_, i) => i !== index))} />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-500">
-              <span className="font-semibold text-ink-900">≈ {portion(item.per100g, item.grams || 0)} kcal</span>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span className="font-semibold text-fg">≈ {portion(item.per100g, item.grams || 0)} kcal</span>
               <Badge tone={item.nutritionSource === 'usda' ? 'success' : 'warning'}>{item.nutritionSource === 'usda' ? 'USDA data' : 'AI estimate'}</Badge>
               <Badge>{item.confidence} confidence</Badge>
               {item.matchedFood && <span className="truncate">matched: {item.matchedFood}</span>}
@@ -81,11 +81,11 @@ function ScanFlow({ date, defaultMeal, onDone }) {
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap items-end justify-between gap-3 border-t border-ink-100 pt-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
         <Select label="Meal" options={MEAL_OPTIONS} value={mealType} onChange={(e) => setMealType(e.target.value)} className="w-40" />
         <div className="text-right">
-          <p className="text-xs text-ink-500">Estimated total</p>
-          <p className="text-xl font-semibold text-ink-950">≈ {total.toLocaleString()} kcal</p>
+          <p className="text-xs text-muted">Estimated total</p>
+          <p className="text-xl font-semibold text-fg">≈ {total.toLocaleString()} kcal</p>
         </div>
       </div>
       <Button

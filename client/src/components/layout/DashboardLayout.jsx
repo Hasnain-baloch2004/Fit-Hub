@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { clsx } from 'clsx';
-import { ArrowLeft, LogOut, Menu, X } from 'lucide-react';
+import { House, LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
@@ -28,7 +28,7 @@ function SidebarContent({ onNavigate }) {
       <div className="flex h-16 items-center px-5">
         <Logo />
       </div>
-      <p className="px-5 pt-2 pb-3 text-[11px] font-semibold tracking-[0.18em] text-ink-500 uppercase">
+      <p className="px-5 pt-2 pb-3 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
         {ROLE_LABELS[user.role]} dashboard
       </p>
 
@@ -46,8 +46,8 @@ function SidebarContent({ onNavigate }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               clsx(
-                'flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
-                isActive ? 'bg-brand-400 text-ink-950' : 'text-ink-300 hover:bg-white/5 hover:text-white',
+                'flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-200',
+                isActive ? 'bg-brand-400 text-ink-950' : 'text-ink-300 hover:translate-x-1 hover:bg-white/5 hover:text-white',
               )
             }
           >
@@ -68,13 +68,13 @@ function SidebarContent({ onNavigate }) {
           to="/"
           className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-ink-400 transition-colors hover:bg-white/5 hover:text-white"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Back to website
+          <House className="size-4" aria-hidden="true" /> Home
         </Link>
         <div className="flex items-center gap-3 rounded-lg px-3 py-2">
           <Avatar src={profile?.image} name={user.name} size="sm" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-white">{user.name}</p>
-            <p className="truncate text-xs text-ink-500">{user.email}</p>
+            <p className="truncate text-xs text-muted">{user.email}</p>
           </div>
           <button
             type="button"
@@ -100,9 +100,9 @@ export function DashboardLayout() {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh bg-ink-50">
+    <div className="min-h-dvh bg-page">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 bg-ink-950 lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-ink-950 lg:block">
         <SidebarContent />
       </aside>
 
@@ -121,7 +121,7 @@ export function DashboardLayout() {
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
           <button type="button" className="absolute inset-0 bg-ink-950/60" onClick={() => setDrawerOpen(false)} aria-label="Close navigation" />
-          <aside className="absolute inset-y-0 left-0 w-72 animate-fade-up bg-ink-950 shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 w-72 animate-slide-in bg-ink-950 shadow-2xl">
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
@@ -137,7 +137,9 @@ export function DashboardLayout() {
 
       <main className="lg:pl-64">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <Outlet />
+          <div key={pathname} className="animate-page">
+            <Outlet />
+          </div>
         </div>
       </main>
     </div>

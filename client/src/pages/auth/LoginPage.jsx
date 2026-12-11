@@ -62,7 +62,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
-            className="absolute top-7 right-1 flex size-10 items-center justify-center rounded-lg text-ink-500 hover:text-ink-900"
+            className="absolute top-7 right-1 flex size-10 items-center justify-center rounded-lg text-muted hover:text-fg"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
             {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
@@ -73,16 +73,16 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-ink-600">
+      <p className="mt-6 text-center text-sm text-fg-soft">
         New to FitHub?{' '}
-        <Link to="/register" className="font-semibold text-ink-950 underline-offset-4 hover:underline">
+        <Link to="/register" className="font-semibold text-fg underline-offset-4 hover:underline">
           Create an account
         </Link>
       </p>
 
       {import.meta.env.DEV && (
-        <div className="mt-10 rounded-xl border border-dashed border-ink-300 p-4">
-          <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Demo accounts (development only)</p>
+        <div className="mt-10 rounded-xl border border-dashed border-line-strong p-4">
+          <p className="text-xs font-semibold tracking-wide text-muted uppercase">Demo accounts (development only)</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {DEMO_ACCOUNTS.map((account) => (
               <Button

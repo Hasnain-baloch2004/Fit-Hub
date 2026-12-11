@@ -1,8 +1,10 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
 export function PublicLayout() {
+  const { pathname } = useLocation();
+
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -13,7 +15,10 @@ export function PublicLayout() {
       </a>
       <Navbar />
       <main id="main" className="flex-1 pt-nav">
-        <Outlet />
+        {/* Keyed by path so every page fades in */}
+        <div key={pathname} className="animate-page">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

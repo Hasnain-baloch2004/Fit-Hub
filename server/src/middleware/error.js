@@ -12,6 +12,9 @@ export function notFound(req, _res, next) {
 function normalize(err) {
   if (err instanceof ApiError) return err;
 
+  if (err instanceof mongoose.Error.VersionError) {
+    return ApiError.conflict('This record was just changed by someone else. Please refresh and try again.');
+  }
   if (err instanceof mongoose.Error.CastError) {
     return ApiError.badRequest(`Invalid ${err.path}`);
   }
@@ -26,7 +29,7 @@ function normalize(err) {
     return new ApiError(409, `That ${field} is already in use`, { [field]: `This ${field} is already in use` });
   }
   if (err instanceof multer.MulterError) {
-    const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image must be smaller than 5 MB' : err.message;
+    const message = err.code === 'LIMIT_FILE_SIZE' ? 'That image is too large. Please choose a smaller one.' : err.message;
     return ApiError.badRequest(message);
   }
   if (err?.type === 'entity.parse.failed') {

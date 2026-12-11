@@ -38,9 +38,9 @@ function Insights({ start }) {
       }
     >
       {!data ? (
-        <p className="text-sm text-ink-500">Get a personalised review of this week, based only on the numbers above.</p>
+        <p className="text-sm text-muted">Get a personalised review of this week, based only on the numbers above.</p>
       ) : (
-        <div className="space-y-4 text-sm text-ink-700">
+        <div className="space-y-4 text-sm text-fg-soft">
           <p className="leading-relaxed">{data.summary}</p>
           {[
             ['What went well', data.wins],
@@ -50,7 +50,7 @@ function Insights({ start }) {
             .filter(([, list]) => list.length)
             .map(([title, list]) => (
               <div key={title}>
-                <p className="font-semibold text-ink-950">{title}</p>
+                <p className="font-semibold text-fg">{title}</p>
                 <ul className="mt-1 list-disc space-y-1 pl-5">
                   {list.map((item) => (
                     <li key={item}>{item}</li>
@@ -76,7 +76,7 @@ function Report() {
     <div className="space-y-6">
       <div className="flex items-center gap-2">
         <IconButton icon={ChevronLeft} size="sm" variant="secondary" label="Previous week" onClick={() => setStart(shiftWeek(start, -1))} />
-        <span className="min-w-52 text-center text-sm font-semibold text-ink-900">
+        <span className="min-w-52 text-center text-sm font-semibold text-fg">
           {formatDate(report.period.start)} – {formatDate(report.period.end)}
         </span>
         <IconButton icon={ChevronRight} size="sm" variant="secondary" label="Next week" disabled={isCurrentWeek} onClick={() => setStart(shiftWeek(start, 1))} />
@@ -93,7 +93,7 @@ function Report() {
         />
       </StatGrid>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="stagger grid gap-6 lg:grid-cols-2">
         <Card title="Daily calories" description={targets ? `Against your ${targets.calories.toLocaleString()} kcal target` : undefined}>
           <div className="space-y-3">
             {nutrition.daily.map((day) => (
@@ -101,8 +101,8 @@ function Report() {
             ))}
           </div>
           {nutrition.daysOnCalorieTarget != null && nutrition.daysLogged > 0 && (
-            <p className="mt-4 text-sm text-ink-600">
-              On target (±10%) on <span className="font-semibold text-ink-950">{nutrition.daysOnCalorieTarget}</span> of {nutrition.daysLogged} logged days.
+            <p className="mt-4 text-sm text-fg-soft">
+              On target (±10%) on <span className="font-semibold text-fg">{nutrition.daysOnCalorieTarget}</span> of {nutrition.daysLogged} logged days.
             </p>
           )}
         </Card>
@@ -117,9 +117,9 @@ function Report() {
               ['Average water', checkins.averageWaterMl == null ? '—' : `${(checkins.averageWaterMl / 1000).toFixed(1)} L`],
               ['Exercises completed', workouts.exercisesCompleted],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-xl bg-ink-50 p-3">
-                <dt className="text-xs text-ink-500">{label}</dt>
-                <dd className="mt-0.5 font-semibold text-ink-950">{value}</dd>
+              <div key={label} className="rounded-xl bg-surface-2 p-3">
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="mt-0.5 font-semibold text-fg">{value}</dd>
               </div>
             ))}
           </dl>

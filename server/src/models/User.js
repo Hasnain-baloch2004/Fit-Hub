@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, default: '' },
     role: { type: String, enum: ROLES, default: 'customer' },
     isActive: { type: Boolean, default: true },
+    passwordChangedAt: { type: Date, default: null }, // older login tokens stop working
   },
   { timestamps: true },
 );
@@ -26,6 +27,7 @@ userSchema.methods.comparePassword = function comparePassword(candidate) {
 userSchema.set('toJSON', {
   transform: (_doc, ret) => {
     delete ret.password;
+    delete ret.passwordChangedAt;
     delete ret.__v;
     return ret;
   },

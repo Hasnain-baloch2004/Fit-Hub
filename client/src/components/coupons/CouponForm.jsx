@@ -9,13 +9,13 @@ import { Input, Toggle } from '../ui/FormField';
 /** Live preview of how the coupon will read to customers. */
 function CouponPreview({ values }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border-2 border-dashed border-brand-500 bg-brand-50 p-4">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-brand-400">
+    <div className="flex items-center gap-4 rounded-xl border-2 border-dashed border-brand-500 bg-brand-400/10 p-4">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-400/10 text-brand-400">
         <Ticket className="size-6" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="font-mono text-lg font-bold tracking-wider text-ink-950">{values.code.toUpperCase() || 'CODE'}</p>
-        <p className="text-sm text-ink-700">
+        <p className="font-mono text-lg font-bold tracking-wider text-fg">{values.code.toUpperCase() || 'CODE'}</p>
+        <p className="text-sm text-fg-soft">
           {values.discountPercentage || '0'}% off
           {values.maxDiscountAmount ? ` (up to ${formatPKR(values.maxDiscountAmount)})` : ''}
           {Number(values.minOrderAmount) > 0 ? ` on orders over ${formatPKR(values.minOrderAmount)}` : ''}

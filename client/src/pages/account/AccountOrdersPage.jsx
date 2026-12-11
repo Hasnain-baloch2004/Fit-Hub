@@ -53,7 +53,7 @@ export default function AccountOrdersPage() {
           action={<Button to="/shop">Visit the shop</Button>}
         />
       ) : (
-        <div className="space-y-5">
+        <div className="stagger space-y-5">
           {data.map((order) => (
             <OrderCard
               key={order._id}

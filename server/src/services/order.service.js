@@ -2,6 +2,7 @@ import { Coupon } from '../models/Coupon.js';
 import { Order } from '../models/Order.js';
 import { Product } from '../models/Product.js';
 import { ApiError } from '../utils/ApiError.js';
+import { visibleSellerIds } from '../utils/visibility.js';
 
 /** Combines duplicate cart lines: [{product, quantity}] -> Map(productId -> quantity). */
 function mergeQuantities(items) {
@@ -26,10 +27,13 @@ export async function restock(items) {
  */
 export async function placeOrder(userId, { items, couponCode, shippingAddress }) {
   const quantities = mergeQuantities(items);
-  const products = await Product.find({ _id: { $in: [...quantities.keys()] }, isActive: true })
-    .populate('seller', 'isApproved');
+  const products = await Product.find({
+    _id: { $in: [...quantities.keys()] },
+    isActive: true,
+    seller: { $in: await visibleSellerIds() },
+  });
 
-  if (products.length !== quantities.size || products.some((p) => !p.seller?.isApproved)) {
+  if (products.length !== quantities.size) {
     throw ApiError.badRequest('Some items in your cart are no longer available. Please review your cart.');
   }
 
@@ -44,7 +48,7 @@ export async function placeOrder(userId, { items, couponCode, shippingAddress })
     }
     return {
       product: product._id,
-      seller: product.seller._id,
+      seller: product.seller,
       name: product.name,
       image: product.image,
       price: product.price,

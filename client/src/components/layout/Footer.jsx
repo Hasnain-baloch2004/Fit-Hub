@@ -6,6 +6,7 @@ const COLUMNS = [
   {
     title: 'Explore',
     links: [
+      { to: '/', label: 'Home' },
       { to: '/gyms', label: 'Partner gyms' },
       { to: '/trainers', label: 'Personal trainers' },
       { to: '/shop', label: 'Shop gear' },
@@ -25,7 +26,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink-950 text-ink-400">
+    <footer className="border-t border-white/10 bg-ink-950 text-ink-400">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-2">
           <Logo />
@@ -52,7 +53,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {column.links.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="transition-colors hover:text-brand-400">
+                  <Link to={link.to} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand-400">
                     {link.label}
                   </Link>
                 </li>

@@ -18,15 +18,15 @@ const PREMIUM = [
 
 function PremiumGrid({ isMember }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {PREMIUM.map(({ icon: Icon, title, text }) => (
-        <div key={title} className="relative rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
+        <div key={title} className="card-hover relative rounded-2xl border border-line bg-surface p-5 shadow-sm">
           {!isMember && <Lock className="absolute top-5 right-5 size-4 text-ink-400" aria-label="Members only" />}
-          <span className="flex size-11 items-center justify-center rounded-xl bg-ink-950 text-brand-400">
+          <span className="flex size-11 items-center justify-center rounded-xl bg-brand-400/10 text-brand-400">
             <Icon className="size-5" aria-hidden="true" />
           </span>
-          <h3 className="mt-4 font-semibold text-ink-950">{title}</h3>
-          <p className="mt-1 text-sm text-ink-600">{text}</p>
+          <h3 className="mt-4 font-semibold text-fg">{title}</h3>
+          <p className="mt-1 text-sm text-fg-soft">{text}</p>
         </div>
       ))}
     </div>
@@ -54,17 +54,17 @@ export default function CoachLandingPage() {
       </PageHero>
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="stagger grid gap-6 lg:grid-cols-2">
           <CalculatorCard />
 
           <Card title="Ask a fitness question" description={isMember ? 'Members get the personal coach in their dashboard.' : 'General guidance on training, nutrition and weight goals.'} padded={false}>
             {tier === 'guest' ? (
               <div className="flex flex-col items-center px-6 py-14 text-center">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-ink-950 text-brand-400">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-400/10 text-brand-400">
                   <Bot className="size-6" aria-hidden="true" />
                 </span>
-                <p className="mt-4 font-semibold text-ink-950">Log in to chat with the coach</p>
-                <p className="mt-1 max-w-sm text-sm text-ink-500">Free accounts can ask general fitness questions. Members get a personal coach.</p>
+                <p className="mt-4 font-semibold text-fg">Log in to chat with the coach</p>
+                <p className="mt-1 max-w-sm text-sm text-muted">Free accounts can ask general fitness questions. Members get a personal coach.</p>
                 <Button to="/login?redirect=/coach" icon={LogIn} className="mt-5">
                   Log in
                 </Button>
@@ -81,10 +81,10 @@ export default function CoachLandingPage() {
         <section>
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">
+              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.2em] text-brand-400 uppercase">
                 <Sparkles className="size-3.5" aria-hidden="true" /> Member features
               </p>
-              <h2 className="mt-2 font-display text-4xl font-bold text-ink-950 uppercase">Everything personalised</h2>
+              <h2 className="mt-2 font-display text-4xl font-bold text-fg uppercase">Everything personalised</h2>
             </div>
             {!isMember && (
               <Button to="/membership" variant="dark" iconRight={ArrowRight}>

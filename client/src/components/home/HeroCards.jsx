@@ -24,7 +24,7 @@ function CoachCard({ className, style }) {
       <p className="mt-4 text-xs text-ink-400">Today&apos;s session</p>
       <p className="font-display text-2xl font-bold tracking-wide uppercase">Deadlift · 5 × 5</p>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-brand-500 to-brand-300" />
+        <div className="h-full w-3/5 animate-grow rounded-full bg-gradient-to-r from-brand-500 to-brand-300" />
       </div>
       <p className="mt-2 flex items-center justify-between text-[11px] text-ink-300">
         3 of 5 sets done

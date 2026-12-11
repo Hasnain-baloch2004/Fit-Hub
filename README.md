@@ -55,7 +55,7 @@ Built with **MongoDB, Express, React and Node.js**.
 
 ## Getting started
 
-**Requirements:** Node.js 20 or newer, and MongoDB (local, or a MongoDB Atlas connection string).
+**Requirements:** Node.js 20.19 or newer, and MongoDB (local, or a MongoDB Atlas connection string).
 
 ```bash
 # 1. Install all dependencies (server + client)
@@ -101,6 +101,7 @@ In development, the login page has one-click buttons for these accounts. Demo co
 | `JWT_SECRET` | dev-only value | **Required in production.** Signs login tokens |
 | `JWT_EXPIRES_IN` | `7d` | Session length |
 | `PORT` | `5000` | API port |
+| `APP_TIMEZONE` | `Asia/Karachi` | Decides when a new day starts (check-ins, food logs, daily limits) |
 | `CLIENT_URL` | `http://localhost:5173` | Allowed CORS origin in development |
 
 ## How key flows work

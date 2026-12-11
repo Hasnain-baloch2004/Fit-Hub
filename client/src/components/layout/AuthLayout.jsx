@@ -27,8 +27,8 @@ export function AuthLayout({ title, subtitle, children, wide = false }) {
 
       <div className="flex items-start justify-center px-4 pt-28 pb-12 sm:px-8 lg:items-center">
         <div className={wide ? 'w-full max-w-2xl' : 'w-full max-w-md'}>
-          <h1 className="text-3xl font-semibold tracking-tight text-ink-950">{title}</h1>
-          {subtitle && <p className="mt-2 text-ink-600">{subtitle}</p>}
+          <h1 className="text-3xl font-semibold tracking-tight text-fg">{title}</h1>
+          {subtitle && <p className="mt-2 text-fg-soft">{subtitle}</p>}
           <div className="mt-8">{children}</div>
         </div>
       </div>

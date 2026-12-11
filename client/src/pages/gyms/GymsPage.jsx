@@ -77,11 +77,11 @@ export default function GymsPage() {
           />
         ) : (
           <>
-            <p className="text-sm text-ink-500">
+            <p className="text-sm text-muted">
               Showing {gyms.data.length} gym{gyms.data.length === 1 ? '' : 's'}
               {city && ` in ${city}`}
             </p>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {gyms.data.map((gym) => (
                 <GymCard key={gym._id} gym={gym} />
               ))}

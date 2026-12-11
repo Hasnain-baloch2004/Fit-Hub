@@ -37,7 +37,8 @@ const orderSchema = new mongoose.Schema(
       default: 'pending',
     },
   },
-  { timestamps: true },
+  // Two requests changing the same order at once: the second one fails instead of restocking twice.
+  { timestamps: true, optimisticConcurrency: true },
 );
 
 orderSchema.index({ 'items.seller': 1, createdAt: -1 });
@@ -52,8 +53,26 @@ function deriveStatus(items) {
   return 'pending';
 }
 
-orderSchema.pre('save', function syncStatus() {
+/**
+ * When only part of an order is cancelled, the customer pays for the remaining
+ * items only; any discount shrinks in the same proportion. A fully cancelled
+ * order keeps its last amounts as a record.
+ */
+function removeCancelledAmounts(order) {
+  const active = order.items.filter((i) => i.status !== 'cancelled');
+  if (active.length === 0 || active.length === order.items.length) return;
+
+  const subtotal = active.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  if (subtotal === order.subtotal) return;
+
+  order.discount = Math.round((order.discount * subtotal) / order.subtotal);
+  order.subtotal = subtotal;
+  order.total = subtotal - order.discount;
+}
+
+orderSchema.pre('save', function syncOrder() {
   this.status = deriveStatus(this.items);
+  removeCancelledAmounts(this);
 });
 
 export const Order = mongoose.model('Order', orderSchema);

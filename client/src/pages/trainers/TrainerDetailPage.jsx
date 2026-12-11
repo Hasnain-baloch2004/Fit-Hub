@@ -32,7 +32,7 @@ export default function TrainerDetailPage() {
       icon: Building2,
       label: 'Home gym',
       value: trainer.gym ? (
-        <Link to={`/gyms/${trainer.gym._id}`} className="hover:text-brand-700 hover:underline">
+        <Link to={`/gyms/${trainer.gym._id}`} className="hover:text-brand-400 hover:underline">
           {trainer.gym.name}, {trainer.gym.city}
         </Link>
       ) : (
@@ -49,16 +49,16 @@ export default function TrainerDetailPage() {
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[360px_1fr]">
         <aside>
-          <div className="overflow-hidden rounded-3xl border border-ink-200 bg-white shadow-sm lg:sticky lg:top-24">
+          <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm lg:sticky lg:top-24">
             <Media src={trainer.image} alt={trainer.user.name} icon={UserRound} className="aspect-square w-full" iconClassName="size-20" />
             <div className="p-6">
-              <h1 className="font-display text-4xl font-bold text-ink-950 uppercase">{trainer.user.name}</h1>
-              <p className="font-medium text-ink-600">{trainer.specialization}</p>
+              <h1 className="font-display text-4xl font-bold text-fg uppercase">{trainer.user.name}</h1>
+              <p className="font-medium text-fg-soft">{trainer.specialization}</p>
               <RatingStars value={trainer.rating.average} count={trainer.rating.count} size="md" className="mt-3" />
-              <div className="mt-6 flex items-end justify-between border-t border-ink-100 pt-5">
+              <div className="mt-6 flex items-end justify-between border-t border-line pt-5">
                 <div>
-                  <p className="text-2xl font-semibold text-ink-950">{formatPKR(trainer.hourlyRate)}</p>
-                  <p className="text-sm text-ink-500">per hour</p>
+                  <p className="text-2xl font-semibold text-fg">{formatPKR(trainer.hourlyRate)}</p>
+                  <p className="text-sm text-muted">per hour</p>
                 </div>
                 <Button size="lg" icon={CalendarPlus} onClick={() => setBookingOpen(true)}>
                   Book session
@@ -70,14 +70,14 @@ export default function TrainerDetailPage() {
 
         <div className="space-y-6">
           <Card title={`About ${trainer.user.name.split(' ')[0]}`}>
-            <p className="leading-relaxed whitespace-pre-line text-ink-700">{trainer.bio}</p>
-            <dl className="mt-6 grid gap-4 border-t border-ink-100 pt-6 sm:grid-cols-3">
+            <p className="leading-relaxed whitespace-pre-line text-fg-soft">{trainer.bio}</p>
+            <dl className="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
               {facts.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex gap-3">
                   <Icon className="mt-0.5 size-5 shrink-0 text-ink-400" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs font-medium text-ink-500">{label}</dt>
-                    <dd className="text-sm font-medium text-ink-900">{value}</dd>
+                    <dt className="text-xs font-medium text-muted">{label}</dt>
+                    <dd className="text-sm font-medium text-fg">{value}</dd>
                   </div>
                 </div>
               ))}

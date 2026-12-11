@@ -54,13 +54,13 @@ function FulfilmentActions({ order }) {
 export function FulfilmentCard({ order, customer, amount, amountLabel = 'Total' }) {
   const address = order.shippingAddress;
   return (
-    <article className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 bg-ink-50/60 px-5 py-3.5">
+    <article className="card-hover overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span className="font-semibold text-ink-950">Order {shortId(order._id)}</span>
-          <span className="text-ink-500">{formatDate(order.createdAt)}</span>
+          <span className="font-semibold text-fg">Order {shortId(order._id)}</span>
+          <span className="text-muted">{formatDate(order.createdAt)}</span>
           {customer && (
-            <span className="text-ink-600">
+            <span className="text-fg-soft">
               {customer.name} · {customer.email}
             </span>
           )}
@@ -69,16 +69,16 @@ export function FulfilmentCard({ order, customer, amount, amountLabel = 'Total' 
       </header>
 
       <div className="grid grid-cols-1 gap-x-8 px-5 md:grid-cols-[minmax(0,1fr)_260px]">
-        <ul className="divide-y divide-ink-100">
+        <ul className="divide-y divide-line">
           {order.items.map((item) => (
             <OrderItemRow key={item._id} item={item} />
           ))}
         </ul>
-        <div className="min-w-0 border-t border-ink-100 py-4 text-sm break-words md:border-t-0 md:border-l md:pl-6">
-          <p className="mb-1 flex items-center gap-1.5 font-medium text-ink-900">
+        <div className="min-w-0 border-t border-line py-4 text-sm break-words md:border-t-0 md:border-l md:pl-6">
+          <p className="mb-1 flex items-center gap-1.5 font-medium text-fg">
             <MapPin className="size-4 text-ink-400" aria-hidden="true" /> Deliver to
           </p>
-          <p className="text-ink-600">
+          <p className="text-fg-soft">
             {address.fullName}
             <br />
             {address.address}, {address.city}
@@ -88,10 +88,10 @@ export function FulfilmentCard({ order, customer, amount, amountLabel = 'Total' 
         </div>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-100 px-5 py-4">
-        <p className="text-sm text-ink-600">
-          {amountLabel} <span className="ml-1 text-base font-semibold text-ink-950">{formatPKR(amount)}</span>
-          <span className="ml-2 text-xs text-ink-500">Cash on delivery</span>
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-4">
+        <p className="text-sm text-fg-soft">
+          {amountLabel} <span className="ml-1 text-base font-semibold text-fg">{formatPKR(amount)}</span>
+          <span className="ml-2 text-xs text-muted">Cash on delivery</span>
         </p>
         <FulfilmentActions order={order} />
       </footer>

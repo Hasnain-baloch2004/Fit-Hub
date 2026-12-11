@@ -185,7 +185,7 @@ export default function ProfilePage() {
   return (
     <>
       <PageHeader title="Profile settings" description="Manage your account and how others see you." />
-      <div className="space-y-6">
+      <div className="stagger space-y-6">
         {user.role === 'trainer' && profile && (
           <>
             <ApprovalNotice approved={profile.isApproved} kind="trainer profile" />

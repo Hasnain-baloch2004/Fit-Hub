@@ -90,8 +90,8 @@ export default function SellerProductsPage() {
                     <div className="flex items-center gap-3">
                       <Media src={product.image} alt="" icon={Package} tone="light" className="size-11 shrink-0 rounded-lg" iconClassName="size-5" />
                       <div className="min-w-0">
-                        <p className="max-w-64 truncate font-medium text-ink-900">{product.name}</p>
-                        <p className="text-xs text-ink-500">{CATEGORY_LABEL[product.category]}</p>
+                        <p className="max-w-64 truncate font-medium text-fg">{product.name}</p>
+                        <p className="text-xs text-muted">{CATEGORY_LABEL[product.category]}</p>
                       </div>
                     </div>
                   </Td>

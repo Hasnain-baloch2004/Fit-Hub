@@ -100,14 +100,14 @@ export default function AdminTrainersPage() {
                     <div className="flex items-center gap-3">
                       <Avatar src={trainer.image} name={trainer.user.name} />
                       <div className="min-w-0">
-                        <p className="font-medium text-ink-900">{trainer.user.name}</p>
-                        <p className="text-xs text-ink-500">{trainer.user.email}</p>
+                        <p className="font-medium text-fg">{trainer.user.name}</p>
+                        <p className="text-xs text-muted">{trainer.user.email}</p>
                       </div>
                     </div>
                   </Td>
                   <Td>
-                    <p className="text-ink-900">{trainer.specialization}</p>
-                    <p className="text-xs text-ink-500">
+                    <p className="text-fg">{trainer.specialization}</p>
+                    <p className="text-xs text-muted">
                       {trainer.experienceYears} yrs · {AVAILABILITY_LABEL[trainer.availability]}
                     </p>
                   </Td>

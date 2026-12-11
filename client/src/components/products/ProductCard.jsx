@@ -15,27 +15,27 @@ export function ProductCard({ product }) {
   const outOfStock = product.stock < 1;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg">
-      <Link to={`/shop/${product._id}`} className="relative block bg-white">
-        <Media src={product.image} alt={product.name} icon={Package} tone="light" className="aspect-square w-full" iconClassName="size-14" />
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm card-hover">
+      <Link to={`/shop/${product._id}`} className="relative block overflow-hidden bg-surface">
+        <Media src={product.image} alt={product.name} icon={Package} tone="light" className="aspect-square w-full transition-transform duration-500 group-hover:scale-105" iconClassName="size-14" />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <Badge tone="dark">{CATEGORY_LABEL[product.category]}</Badge>
           {outOfStock ? (
-            <Badge tone="danger">Out of stock</Badge>
+            <Badge tone="danger" className="bg-ink-950/85!">Out of stock</Badge>
           ) : (
-            product.stock < LOW_STOCK_THRESHOLD && <Badge tone="warning">Only {product.stock} left</Badge>
+            product.stock < LOW_STOCK_THRESHOLD && <Badge tone="warning" className="bg-ink-950/85!">Only {product.stock} left</Badge>
           )}
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-medium text-ink-500">{product.seller?.businessName}</p>
-        <h3 className="mt-0.5 line-clamp-2 font-semibold text-ink-950">
-          <Link to={`/shop/${product._id}`} className="transition-colors hover:text-brand-700">
+        <p className="text-xs font-medium text-muted">{product.seller?.businessName}</p>
+        <h3 className="mt-0.5 line-clamp-2 font-semibold text-fg">
+          <Link to={`/shop/${product._id}`} className="transition-colors hover:text-brand-400">
             {product.name}
           </Link>
         </h3>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="text-lg font-semibold text-ink-950">{formatPKR(product.price)}</span>
+          <span className="text-lg font-semibold text-fg">{formatPKR(product.price)}</span>
           {canShop && (
             <Button
               size="sm"

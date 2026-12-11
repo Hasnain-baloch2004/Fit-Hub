@@ -22,8 +22,8 @@ const STEPS = ['Reading your profile and targets…', 'Balancing calories and ma
 function Totals({ meals }) {
   const sum = (key) => meals.reduce((total, meal) => total + meal[key], 0);
   return (
-    <p className="text-sm text-ink-500">
-      Day total: <span className="font-semibold text-ink-900">{sum('calories').toLocaleString()} kcal</span> · P {sum('protein')} g · C {sum('carbs')} g · F {sum('fat')} g
+    <p className="text-sm text-muted">
+      Day total: <span className="font-semibold text-fg">{sum('calories').toLocaleString()} kcal</span> · P {sum('protein')} g · C {sum('carbs')} g · F {sum('fat')} g
     </p>
   );
 }
@@ -34,16 +34,16 @@ function PlanView({ plan }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           ['Calories', `${plan.targets.calories.toLocaleString()} kcal`],
           ['Protein', `${plan.targets.protein} g`],
           ['Carbs', `${plan.targets.carbs} g`],
           ['Fat', `${plan.targets.fat} g`],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-ink-200 bg-white p-4 shadow-sm">
-            <p className="text-sm text-ink-500">Daily {label.toLowerCase()}</p>
-            <p className="mt-1 text-2xl font-semibold text-ink-950">{value}</p>
+          <div key={label} className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+            <p className="text-sm text-muted">Daily {label.toLowerCase()}</p>
+            <p className="mt-1 text-2xl font-semibold text-fg">{value}</p>
           </div>
         ))}
       </div>
@@ -51,24 +51,24 @@ function PlanView({ plan }) {
       <FilterTabs value={day} onChange={setDay} tabs={plan.days.map((d) => ({ value: d.day, label: d.day.slice(0, 3) }))} />
       <Totals meals={meals} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="stagger grid gap-4 md:grid-cols-2">
         {meals.map((meal, index) => (
-          <article key={index} className="rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
+          <article key={index} className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">{meal.type}</p>
-                <h3 className="mt-0.5 font-semibold text-ink-950">{meal.name}</h3>
+                <p className="text-xs font-semibold tracking-wide text-brand-400 uppercase">{meal.type}</p>
+                <h3 className="mt-0.5 font-semibold text-fg">{meal.name}</h3>
               </div>
-              <span className="shrink-0 rounded-full bg-ink-950 px-2.5 py-1 text-xs font-semibold text-white">{meal.calories} kcal</span>
+              <span className="shrink-0 rounded-full bg-brand-400/15 px-2.5 py-1 text-xs font-semibold text-brand-300">{meal.calories} kcal</span>
             </div>
-            {meal.description && <p className="mt-2 text-sm leading-relaxed text-ink-600">{meal.description}</p>}
-            <p className="mt-3 text-xs text-ink-500 tabular-nums">
+            {meal.description && <p className="mt-2 text-sm leading-relaxed text-fg-soft">{meal.description}</p>}
+            <p className="mt-3 text-xs text-muted tabular-nums">
               Protein {meal.protein} g · Carbs {meal.carbs} g · Fat {meal.fat} g
             </p>
             {meal.alternatives.length > 0 && (
-              <div className="mt-3 border-t border-ink-100 pt-3">
-                <p className="text-xs font-medium text-ink-500">Swap for</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-ink-700">
+              <div className="mt-3 border-t border-line pt-3">
+                <p className="text-xs font-medium text-muted">Swap for</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-fg-soft">
                   {meal.alternatives.map((alt) => (
                     <li key={alt}>{alt}</li>
                   ))}
@@ -81,7 +81,7 @@ function PlanView({ plan }) {
 
       {plan.tips.length > 0 && (
         <Card title="Coach tips">
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-700">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-fg-soft">
             {plan.tips.map((tip) => (
               <li key={tip}>{tip}</li>
             ))}
@@ -100,12 +100,12 @@ function PlanHistory({ plans }) {
   if (plans.length < 2) return null;
   return (
     <Card title="Previous plans" actions={<History className="size-4 text-ink-400" aria-hidden="true" />}>
-      <ul className="divide-y divide-ink-100">
+      <ul className="divide-y divide-line">
         {plans.map((plan) => (
           <li key={plan._id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
             <div>
-              <p className="font-medium text-ink-900">{plan.title}</p>
-              <p className="text-xs text-ink-500">
+              <p className="font-medium text-fg">{plan.title}</p>
+              <p className="text-xs text-muted">
                 {formatDate(plan.createdAt)} · {plan.targets.calories} kcal
               </p>
             </div>
@@ -150,7 +150,7 @@ function DietPlanner() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink-500">{active.data ? `${active.data.title} · created ${formatDate(active.data.createdAt)}` : 'No meal plan yet.'}</p>
+        <p className="text-sm text-muted">{active.data ? `${active.data.title} · created ${formatDate(active.data.createdAt)}` : 'No meal plan yet.'}</p>
         <Button icon={active.data ? RefreshCw : Salad} onClick={() => setDialogOpen(true)} disabled={!status?.hasProfile}>
           {active.data ? 'Regenerate plan' : 'Create my meal plan'}
         </Button>

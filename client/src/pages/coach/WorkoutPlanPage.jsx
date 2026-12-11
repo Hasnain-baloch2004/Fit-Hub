@@ -24,10 +24,10 @@ const todayKey = () => toDateTimeLocal(new Date()).slice(0, 10);
 
 function ExerciseCard({ exercise, done, canComplete, onToggle, busy }) {
   return (
-    <article className={clsx('rounded-2xl border bg-white p-5 shadow-sm transition-colors', done ? 'border-brand-500 bg-brand-50/40' : 'border-ink-200')}>
+    <article className={clsx('rounded-2xl border bg-surface p-5 shadow-sm transition-colors', done ? 'border-brand-500 bg-brand-400/5' : 'border-line')}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-semibold text-ink-950">{exercise.name}</h3>
+          <h3 className="font-semibold text-fg">{exercise.name}</h3>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {exercise.muscles.map((muscle) => (
               <Badge key={muscle}>{muscle}</Badge>
@@ -43,22 +43,22 @@ function ExerciseCard({ exercise, done, canComplete, onToggle, busy }) {
             aria-label={done ? `Mark ${exercise.name} as not done` : `Mark ${exercise.name} as done`}
             className={clsx(
               'flex size-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-              done ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-300 text-transparent hover:border-brand-500',
+              done ? 'border-brand-500 bg-brand-500 text-white' : 'border-line-strong text-transparent hover:border-brand-500',
             )}
           >
             <Check className="size-5" strokeWidth={3} aria-hidden="true" />
           </button>
         )}
       </div>
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-700">
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg-soft">
         <span>
-          <span className="font-semibold text-ink-950">{exercise.sets}</span> sets × <span className="font-semibold text-ink-950">{exercise.reps}</span>
+          <span className="font-semibold text-fg">{exercise.sets}</span> sets × <span className="font-semibold text-fg">{exercise.reps}</span>
         </span>
-        <span className="flex items-center gap-1 text-ink-500">
+        <span className="flex items-center gap-1 text-muted">
           <Timer className="size-4" aria-hidden="true" /> {exercise.restSeconds}s rest
         </span>
       </p>
-      {exercise.instructions && <p className="mt-2 text-sm leading-relaxed text-ink-600">{exercise.instructions}</p>}
+      {exercise.instructions && <p className="mt-2 text-sm leading-relaxed text-fg-soft">{exercise.instructions}</p>}
     </article>
   );
 }
@@ -85,7 +85,7 @@ function PlanView({ plan }) {
 
   return (
     <div className="space-y-6">
-      {plan.summary && <p className="max-w-3xl text-sm leading-relaxed text-ink-600">{plan.summary}</p>}
+      {plan.summary && <p className="max-w-3xl text-sm leading-relaxed text-fg-soft">{plan.summary}</p>}
       <FilterTabs
         value={day}
         onChange={setDay}
@@ -98,14 +98,14 @@ function PlanView({ plan }) {
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-ink-950">{session?.focus}</h2>
+            <h2 className="text-lg font-semibold text-fg">{session?.focus}</h2>
             {day === today && (
-              <p className="text-sm text-ink-500">
+              <p className="text-sm text-muted">
                 {session.exercises.filter((e) => doneToday.has(e._id)).length} of {session.exercises.length} done today
               </p>
             )}
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="stagger grid gap-4 md:grid-cols-2">
             {session?.exercises.map((exercise) => (
               <ExerciseCard
                 key={exercise._id}
@@ -121,7 +121,7 @@ function PlanView({ plan }) {
       )}
       {plan.tips.length > 0 && (
         <Card title="Coach tips">
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-700">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-fg-soft">
             {plan.tips.map((tip) => (
               <li key={tip}>{tip}</li>
             ))}
@@ -137,11 +137,11 @@ function WorkoutHistory() {
   if (!history.data?.length) return null;
   return (
     <Card title="Workout history" actions={<History className="size-4 text-ink-400" aria-hidden="true" />}>
-      <ul className="divide-y divide-ink-100">
+      <ul className="divide-y divide-line">
         {history.data.slice(0, 14).map((row) => (
           <li key={row.date} className="flex flex-wrap items-baseline justify-between gap-2 py-3 first:pt-0 last:pb-0">
-            <span className="font-medium text-ink-900">{formatDate(row.date)}</span>
-            <span className="text-sm text-ink-600">
+            <span className="font-medium text-fg">{formatDate(row.date)}</span>
+            <span className="text-sm text-fg-soft">
               {row.exercises.length} exercise{row.exercises.length === 1 ? '' : 's'}: {row.exercises.join(', ')}
             </span>
           </li>
@@ -166,7 +166,7 @@ function WorkoutPlanner() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink-500">{active.data ? `${active.data.title} · created ${formatDate(active.data.createdAt)}` : 'No workout plan yet.'}</p>
+        <p className="text-sm text-muted">{active.data ? `${active.data.title} · created ${formatDate(active.data.createdAt)}` : 'No workout plan yet.'}</p>
         <Button icon={active.data ? RefreshCw : Dumbbell} onClick={() => setDialogOpen(true)} disabled={!status?.hasProfile}>
           {active.data ? 'Regenerate plan' : 'Create my workout plan'}
         </Button>

@@ -63,7 +63,7 @@ export default function PlansPage() {
         ) : plans.data.length === 0 ? (
           <EmptyState icon={Crown} title="No plans available right now" description="Please check back soon." />
         ) : (
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-3">
+          <div className="stagger mt-12 grid items-start gap-8 lg:grid-cols-3">
             {plans.data.map((plan) => (
               <PlanCard key={plan._id} plan={plan} />
             ))}
@@ -71,17 +71,17 @@ export default function PlansPage() {
         )}
 
         <section className="mx-auto mt-24 max-w-3xl">
-          <h2 className="text-center font-display text-4xl font-bold text-ink-950 uppercase">Questions</h2>
-          <div className="mt-8 divide-y divide-ink-200 rounded-2xl border border-ink-200 bg-white">
+          <h2 className="text-center font-display text-4xl font-bold text-fg uppercase">Questions</h2>
+          <div className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
             {FAQ.map((item) => (
               <details key={item.q} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium text-ink-950">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium text-fg">
                   {item.q}
                   <span className="text-xl text-ink-400 transition-transform group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-ink-600">{item.a}</p>
+                <p className="mt-3 text-sm leading-relaxed text-fg-soft">{item.a}</p>
               </details>
             ))}
           </div>
