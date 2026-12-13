@@ -41,6 +41,12 @@ export const aiService = {
   deleteProgress: (id) => api.delete(`/ai/progress/${id}`).then((r) => r.data),
   progressPhotoUrl: (id) => `/api/ai/progress/${id}/photo`,
 
+  bodyAnalyses: () => api.get('/ai/body-analysis').then((r) => r.data.analyses),
+  createBodyAnalysis: (values) => api.post('/ai/body-analysis', toFormData(values)).then((r) => r.data.analysis),
+  applyBodyAnalysis: (id) => api.post(`/ai/body-analysis/${id}/apply`).then((r) => r.data),
+  deleteBodyAnalysis: (id) => api.delete(`/ai/body-analysis/${id}`).then((r) => r.data),
+  bodyAnalysisPhotoUrl: (id, view) => `/api/ai/body-analysis/${id}/photos/${view}`,
+
   todayCheckin: () => api.get('/ai/checkins/today').then((r) => r.data.checkin),
   checkins: () => api.get('/ai/checkins').then((r) => r.data.checkins),
   submitCheckin: (values) => api.post('/ai/checkins/today', values).then((r) => r.data.checkin),

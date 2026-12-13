@@ -3,7 +3,7 @@ import { FitnessProfile } from '../../models/FitnessProfile.js';
 import { WorkoutPlan } from '../../models/WorkoutPlan.js';
 import { generateJSON } from '../../services/ai/aiClient.js';
 import { dailyTargets } from '../../services/fitness/calculators.js';
-import { describeProfile } from '../../services/fitness/context.js';
+import { describeBodyAnalysis, describeProfile, latestBodyAnalysis } from '../../services/fitness/context.js';
 import { COACH_PERSONA, sanitize } from '../../services/fitness/guard.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { addDays, todayKey } from '../../utils/dates.js';
@@ -61,6 +61,7 @@ export async function generateDietPlan(req, res) {
   const { calories, protein, carbs, fat } = dailyTargets(profile);
   const targets = { calories, protein, carbs, fat };
   const notes = str(req.body.notes, 300);
+  const bodyAnalysis = describeBodyAnalysis(await latestBodyAnalysis(req.user._id));
 
   const { data, provider } = await generateJSON({
     task: 'diet_plan',
@@ -76,6 +77,7 @@ export async function generateDietPlan(req, res) {
 <user_data>
 ${describeProfile(profile)}
 Daily targets (use these exactly): ${calories} kcal, ${protein} g protein, ${carbs} g carbs, ${fat} g fat.
+${bodyAnalysis}
 Extra wishes: ${notes || 'none'}
 </user_data>
 Rules: strictly exclude every listed allergen; respect dietary preferences; prefer affordable foods common in Pakistan; each day has breakfast, lunch, dinner and 1–2 snacks whose totals are close to the daily targets; give realistic portion sizes in the description; give 2 alternatives per meal.
@@ -143,6 +145,7 @@ function normalizeWorkoutPlan(raw) {
 export async function generateWorkoutPlan(req, res) {
   const profile = await requireProfile(req.user._id);
   const notes = str(req.body.notes, 300);
+  const bodyAnalysis = describeBodyAnalysis(await latestBodyAnalysis(req.user._id));
 
   const { data, provider } = await generateJSON({
     task: 'workout_plan',
@@ -157,6 +160,7 @@ export async function generateWorkoutPlan(req, res) {
         content: `Create a 7-day workout schedule for this member.
 <user_data>
 ${describeProfile(profile)}
+${bodyAnalysis}
 Extra wishes: ${notes || 'none'}
 </user_data>
 Rules: exactly ${profile.workoutDaysPerWeek} training days and the rest are rest days (isRest true, no exercises); only use the available equipment; match the experience level; avoid movements that could aggravate the listed health limitations and include safer alternatives; balance muscle groups and allow recovery between hard sessions; 4–7 exercises per training day with clear form instructions.

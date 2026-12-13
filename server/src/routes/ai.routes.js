@@ -1,14 +1,16 @@
 import { Router } from 'express';
+import * as bodyAnalysis from '../controllers/ai/bodyAnalysis.controller.js';
 import * as checkins from '../controllers/ai/checkins.controller.js';
 import * as coach from '../controllers/ai/coach.controller.js';
 import * as nutrition from '../controllers/ai/nutrition.controller.js';
 import * as plans from '../controllers/ai/plans.controller.js';
 import * as progress from '../controllers/ai/progress.controller.js';
 import { aiRateLimit, attachAITier, enforceDailyQuota, lookupRateLimit, requireMember } from '../middleware/aiAccess.js';
-import { foodImageUpload, progressPhotoUpload } from '../middleware/aiUpload.js';
+import { bodyPhotosUpload, foodImageUpload, progressPhotoUpload } from '../middleware/aiUpload.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
+  bodyAnalysisSchema,
   calculatorSchema,
   chatSchema,
   checkinSchema,
@@ -87,6 +89,13 @@ router.post(
 router.post('/progress/:id/analyze', ...member, ...usesAI, progress.analyzeProgress);
 router.get('/progress/:id/photo', ...member, progress.getProgressPhoto);
 router.delete('/progress/:id', ...member, progress.deleteProgress);
+
+/* Body analysis — body-fat estimate from photos + recommended plan */
+router.get('/body-analysis', ...member, bodyAnalysis.listAnalyses);
+router.post('/body-analysis', ...member, ...usesAI, ...bodyPhotosUpload, validate(bodyAnalysisSchema), bodyAnalysis.createAnalysis);
+router.post('/body-analysis/:id/apply', ...member, bodyAnalysis.applyAnalysis);
+router.get('/body-analysis/:id/photos/:view', ...member, bodyAnalysis.getAnalysisPhoto);
+router.delete('/body-analysis/:id', ...member, bodyAnalysis.deleteAnalysis);
 
 /* Phase 5 — daily follow-ups & weekly reports */
 router.get('/checkins/today', ...member, checkins.getTodayCheckin);

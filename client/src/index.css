@@ -31,17 +31,17 @@
   --color-ink-900: #18181b;
   --color-ink-950: #09090b;
 
-  /* Dark theme: charcoal with a hint of green, so the lime accent feels at home */
-  --color-page: #0e110c;
-  --color-section: #12160f;
-  --color-surface: #181d14;
-  --color-surface-2: #1f251a;
-  --color-surface-3: #2a3123;
-  --color-line: #2c3425;
-  --color-line-strong: #434d37;
-  --color-fg: #f3f6ee;
-  --color-fg-soft: #c4cbb9;
-  --color-muted: #949d88;
+  /* Warm sage surfaces keep the lime accent connected to the hero without making every page dark. */
+  --color-page: #f3f6ee;
+  --color-section: #e9efe3;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f7f0;
+  --color-surface-3: #e2eadb;
+  --color-line: #d5dfcd;
+  --color-line-strong: #b5c5aa;
+  --color-fg: #172316;
+  --color-fg-soft: #50604d;
+  --color-muted: #71806d;
 
   /* Chart series (validated categorical slots 1 & 2) */
   --color-series-1: #257de0;
@@ -211,6 +211,13 @@
 }
 
 @layer components {
+  /* A soft lime wash carries the hero accent into the first light section. */
+  .hero-bridge {
+    background:
+      radial-gradient(circle at 50% -18%, rgb(163 230 53 / 0.18), transparent 34rem),
+      var(--color-page);
+  }
+
   /* Sections that slide into view while scrolling (see components/ui/Reveal) */
   .reveal {
     opacity: 0;
@@ -234,7 +241,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    color-scheme: dark; /* native inputs, date pickers and scrollbars follow the theme */
+    color-scheme: light; /* native inputs, date pickers and scrollbars follow the page surfaces */
   }
 
   body {

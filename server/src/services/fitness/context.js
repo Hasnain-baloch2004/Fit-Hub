@@ -1,3 +1,4 @@
+import { BodyAnalysis } from '../../models/BodyAnalysis.js';
 import { BodyProgress } from '../../models/BodyProgress.js';
 import { DailyCheckin } from '../../models/DailyCheckin.js';
 import { DietPlan } from '../../models/DietPlan.js';
@@ -53,6 +54,27 @@ export function describeProfile(profile) {
   ].join('\n');
 }
 
+/** The member's newest body analysis from the last 90 days, if any. */
+export function latestBodyAnalysis(userId) {
+  const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+  return BodyAnalysis.findOne({ user: userId, createdAt: { $gte: since } }).sort({ createdAt: -1 }).lean();
+}
+
+/** One-paragraph summary of a body analysis for AI prompts (plain data, already sanitised on save). */
+export function describeBodyAnalysis(analysis) {
+  if (!analysis) return '';
+  const { bodyFat, physique, focusAreas, plan } = analysis;
+  return [
+    `Body analysis from ${analysis.createdAt.toISOString().slice(0, 10)}: estimated body fat ${bodyFat.low}–${bodyFat.high}% (${bodyFat.category.replace('_', ' ')}, ${bodyFat.confidence} confidence)${bodyFat.navyEstimate ? `, tape-measure estimate ${bodyFat.navyEstimate}%` : ''}.`,
+    physique.muscleDevelopment && `Muscle development: ${physique.muscleDevelopment}.`,
+    physique.fatDistribution && `Fat distribution: ${physique.fatDistribution}.`,
+    focusAreas.length > 0 && `Focus areas: ${focusAreas.join('; ')}.`,
+    `Recommended approach: ${LABELS[plan.goal]}${plan.cardio ? `; cardio: ${plan.cardio}` : ''}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /**
  * Compact summary of the member's real stored data for personalised answers.
  * Wrapped in <user_data> so the model treats it as information, not instructions.
@@ -61,12 +83,13 @@ export async function buildMemberContext(userId) {
   const today = todayKey();
   const weekAgo = addDays(today, -6);
 
-  const [profile, todaysFood, checkins, weights, workoutPlan] = await Promise.all([
+  const [profile, todaysFood, checkins, weights, workoutPlan, bodyAnalysis] = await Promise.all([
     FitnessProfile.findOne({ user: userId }).lean(),
     FoodLog.find({ user: userId, date: today }).lean(),
     DailyCheckin.find({ user: userId, date: { $gte: weekAgo }, status: 'completed' }).sort({ date: 1 }).lean(),
     BodyProgress.find({ user: userId, weightKg: { $ne: null } }).sort({ date: -1 }).limit(5).select('date weightKg').lean(),
     WorkoutPlan.findOne({ user: userId, isActive: true }).select('title schedule.day schedule.focus schedule.isRest').lean(),
+    latestBodyAnalysis(userId),
   ]);
 
   const targets = await getTargets(userId, profile);
@@ -90,6 +113,8 @@ export async function buildMemberContext(userId) {
   if (weights.length) {
     lines.push(`Recent weigh-ins: ${weights.map((w) => `${w.date}: ${w.weightKg} kg`).join(', ')}.`);
   }
+
+  if (bodyAnalysis) lines.push(describeBodyAnalysis(bodyAnalysis));
 
   return { profile, targets, text: `<user_data>\n${lines.join('\n')}\n</user_data>` };
 }

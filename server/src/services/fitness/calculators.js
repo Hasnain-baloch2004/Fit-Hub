@@ -42,6 +42,36 @@ export function dailyTargets({ sex, age, heightCm, weightKg, activityLevel = 'mo
   return { bmr: base, tdee, calories, protein, carbs, fat };
 }
 
+/**
+ * U.S. Navy tape-measure body-fat estimate (metric). Needs waist and neck,
+ * plus hips for women. Returns null when measurements are missing or implausible.
+ */
+export function navyBodyFat({ sex, heightCm, waistCm, neckCm, hipsCm }) {
+  if (!heightCm || !waistCm || !neckCm) return null;
+  let value;
+  if (sex === 'female') {
+    if (!hipsCm || waistCm + hipsCm - neckCm <= 0) return null;
+    value = 495 / (1.29579 - 0.35004 * Math.log10(waistCm + hipsCm - neckCm) + 0.221 * Math.log10(heightCm)) - 450;
+  } else {
+    if (waistCm - neckCm <= 0) return null;
+    value = 495 / (1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(heightCm)) - 450;
+  }
+  return Number.isFinite(value) && value > 2 && value < 70 ? Math.round(value * 10) / 10 : null;
+}
+
+/** Body-fat bands (American Council on Exercise), worded kindly. */
+const BODY_FAT_BANDS = {
+  male: [[6, 'essential'], [14, 'athletic'], [18, 'fit'], [25, 'average'], [Infinity, 'above_average']],
+  female: [[14, 'essential'], [21, 'athletic'], [25, 'fit'], [32, 'average'], [Infinity, 'above_average']],
+};
+
+export function bodyFatCategory(sex, percent) {
+  return BODY_FAT_BANDS[sex === 'female' ? 'female' : 'male'].find(([upper]) => percent < upper)[1];
+}
+
+/** Below this, recommending further fat loss is unsafe whatever the AI says. */
+export const LEAN_FLOOR = { male: 10, female: 18 };
+
 /** Everything the basic (free) calculator shows. */
 export function fullAssessment(input) {
   return {

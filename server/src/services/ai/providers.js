@@ -18,7 +18,10 @@ async function postJSON(url, { headers, body, signal }) {
     response = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body), signal });
   } catch (err) {
     const timedOut = err.name === 'TimeoutError' || err.name === 'AbortError';
-    throw new ProviderError(timedOut ? 'Request timed out' : `Network error: ${err.message}`, { retryable: true });
+    // fetch() only says "fetch failed"; the real reason (DNS, TLS, refused, proxy...) is in `cause`.
+    const cause = err.cause && [err.cause.code, err.cause.message].filter(Boolean).join(' ');
+    const host = new URL(url).host;
+    throw new ProviderError(timedOut ? `Request to ${host} timed out` : `Network error reaching ${host}: ${cause || err.message}`, { retryable: true });
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -149,34 +152,81 @@ function toOpenAIMessages(system, messages, images) {
   ];
 }
 
+const COMPATIBLE_KEY_REST = { rejectedMs: 60 * 60_000, defaultMs: 60_000, maxMs: 10 * 60_000 };
+
+/** How long an OpenAI-compatible key should rest after a key-specific error. */
+function compatibleKeyRestMs(error) {
+  if (error.status === 401 || error.status === 403 || (error.status === 400 && /api key|authentication|unauthori[sz]ed/i.test(error.message))) {
+    return COMPATIBLE_KEY_REST.rejectedMs;
+  }
+  if (error.status !== 429) return 0;
+  const retryIn = error.message.match(/retry(?:-after| in)\s*[:=]?\s*([\d.]+)\s*s/i);
+  return retryIn ? Math.min(COMPATIBLE_KEY_REST.maxMs, Math.ceil(Number(retryIn[1]) * 1000)) : COMPATIBLE_KEY_REST.defaultMs;
+}
+
 function openAICompatible({ name, url, config, extraHeaders = {}, extraBody = {}, minTokens = 0, supportsJsonMode }) {
+  const keys = (config.apiKeys ?? (config.apiKey ? [config.apiKey] : [])).map((key, index) => ({
+    key,
+    label: `#${index + 1}`,
+    restUntil: 0,
+    lastError: '',
+  }));
+
   return {
     name,
     config,
     isEnabled() {
-      return Boolean(config.apiKey) && config.enabled !== false;
+      return keys.length > 0 && config.enabled !== false;
     },
     models(kind) {
       const models = kind === 'vision' ? config.visionModels : config.textModels;
       // Budget control: OpenRouter paid models are never used unless explicitly allowed.
       return config.allowPaid === false ? models.filter((model) => model.endsWith(':free')) : models;
     },
+    keyStatus() {
+      const now = Date.now();
+      return keys.map((entry) => ({
+        key: entry.label,
+        available: entry.restUntil <= now,
+        restingUntil: entry.restUntil > now ? new Date(entry.restUntil) : null,
+        lastError: entry.lastError,
+      }));
+    },
     async call({ model, system, messages, images, json, maxTokens, temperature, signal }) {
-      const data = await postJSON(url, {
-        headers: { Authorization: `Bearer ${config.apiKey}`, ...extraHeaders },
-        body: {
-          model,
-          messages: toOpenAIMessages(system, messages, images),
-          max_tokens: Math.max(maxTokens, minTokens),
-          temperature,
-          ...extraBody,
-          ...(json && supportsJsonMode && { response_format: { type: 'json_object' } }),
-        },
-        signal,
-      });
-      const text = data.choices?.[0]?.message?.content?.trim();
-      if (!text) throw new ProviderError('Empty response', { retryable: true });
-      return { text, inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 };
+      const ready = keys.filter((entry) => entry.restUntil <= Date.now());
+      if (ready.length === 0) {
+        throw new ProviderError(`All ${name} API keys are resting after hitting their limits`, { status: 429, retryable: true });
+      }
+
+      let lastKeyError;
+      for (const entry of ready) {
+        try {
+          const data = await postJSON(url, {
+            headers: { Authorization: `Bearer ${entry.key}`, ...extraHeaders },
+            body: {
+              model,
+              messages: toOpenAIMessages(system, messages, images),
+              max_tokens: Math.max(maxTokens, minTokens),
+              temperature,
+              ...extraBody,
+              ...(json && supportsJsonMode && { response_format: { type: 'json_object' } }),
+            },
+            signal,
+          });
+          const text = data.choices?.[0]?.message?.content?.trim();
+          if (!text) throw new ProviderError('Empty response', { retryable: true });
+          return { text, inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 };
+        } catch (error) {
+          const restMs = compatibleKeyRestMs(error);
+          if (!restMs) throw error; // network/model errors use the normal provider fallback
+          entry.restUntil = Date.now() + restMs;
+          entry.lastError = error.message.slice(0, 200);
+          console.warn(`[ai] ${name} key ${entry.label} resting for ${Math.round(restMs / 1000)}s: ${entry.lastError}`);
+          lastKeyError = error;
+        }
+      }
+
+      throw new ProviderError(`All ${name} keys unavailable (${lastKeyError.message})`, { status: 429, retryable: true });
     },
   };
 }

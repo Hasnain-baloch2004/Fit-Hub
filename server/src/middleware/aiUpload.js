@@ -17,12 +17,10 @@ function looksLikeImage(buffer, mimeType) {
   return false;
 }
 
-const memoryUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_BYTES, files: 1 },
-  fileFilter: (_req, file, cb) =>
-    TYPES[file.mimetype] ? cb(null, true) : cb(ApiError.badRequest('Please upload a JPG, PNG or WEBP photo')),
-});
+const imagesOnly = (_req, file, cb) =>
+  TYPES[file.mimetype] ? cb(null, true) : cb(ApiError.badRequest('Please upload a JPG, PNG or WEBP photo'));
+
+const memoryUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_BYTES, files: 1 }, fileFilter: imagesOnly });
 
 /** Keeps the uploaded image in memory only after verifying it's a real image. */
 function verifyImage(required) {
@@ -43,6 +41,25 @@ export const foodImageUpload = [memoryUpload.single('image'), verifyImage(true)]
 
 /** Progress photos: optional; verified in memory, then saved privately by `saveProgressPhoto`. */
 export const progressPhotoUpload = [memoryUpload.single('photo'), verifyImage(false)];
+
+/** Body analysis: a required front photo plus optional side and back photos, all verified. */
+export const bodyPhotosUpload = [
+  multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_BYTES, files: 3 }, fileFilter: imagesOnly }).fields([
+    { name: 'front', maxCount: 1 },
+    { name: 'side', maxCount: 1 },
+    { name: 'back', maxCount: 1 },
+  ]),
+  (req, _res, next) => {
+    const files = Object.values(req.files ?? {}).flat();
+    if (!req.files?.front?.length) throw ApiError.badRequest('Please add a front photo', { front: 'Front photo is required' });
+    for (const file of files) {
+      if (!looksLikeImage(file.buffer, file.mimetype)) {
+        throw ApiError.badRequest(`The ${file.fieldname} photo is not a valid JPG, PNG or WEBP image`);
+      }
+    }
+    next();
+  },
+];
 
 /** Writes a verified progress photo to the private folder with a random name. */
 export async function saveProgressPhoto(file) {

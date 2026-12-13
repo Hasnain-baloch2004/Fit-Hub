@@ -82,6 +82,15 @@ export const progressSchema = z.object({
   analyze: boolish.optional(),
 });
 
+export const bodyAnalysisSchema = z.object({
+  weightKg: optionalNumber('Weight', { min: 30, max: 300 }),
+  waistCm: optionalNumber('Waist', { min: 40, max: 250 }),
+  neckCm: optionalNumber('Neck', { min: 20, max: 70 }),
+  hipsCm: optionalNumber('Hips', { min: 50, max: 250 }),
+  notes: optionalText(300),
+  keepPhotos: boolish.optional(),
+});
+
 export const checkinSchema = z.object({
   workoutDone: boolish,
   dietFollowed: z.enum(['yes', 'partly', 'no'], { error: 'Choose an option' }),
