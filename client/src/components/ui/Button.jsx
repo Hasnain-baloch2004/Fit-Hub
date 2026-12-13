@@ -4,14 +4,14 @@ import { Link } from 'react-router';
 
 const VARIANTS = {
   primary: 'bg-brand-400 text-ink-950 shadow-sm hover:bg-brand-300',
-  dark: 'bg-fg text-ink-950 shadow-sm hover:bg-white', // strong neutral button
+  dark: 'bg-fg text-page shadow-sm hover:bg-fg-soft', // strong neutral button (inverts with the theme)
   'on-brand': 'bg-ink-950 text-white shadow-sm hover:bg-ink-800', // for lime backgrounds
   'on-brand-soft': 'border border-ink-950/30 text-ink-950 hover:bg-ink-950/10',
   secondary: 'border border-line-strong bg-surface-2 text-fg shadow-sm hover:border-brand-400/60 hover:bg-surface-3',
   ghost: 'text-fg-soft hover:bg-surface-3',
   'ghost-dark': 'text-ink-200 hover:bg-white/10 hover:text-white', // ghost button on dark backgrounds
   danger: 'bg-red-600 text-white shadow-sm hover:bg-red-700',
-  'danger-ghost': 'text-red-400 hover:bg-red-500/10',
+  'danger-ghost': 'text-red-600 hover:bg-red-500/10',
   outline: 'border border-white/30 text-white hover:bg-white/10',
 };
 

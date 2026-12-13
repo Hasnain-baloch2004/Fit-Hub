@@ -43,11 +43,11 @@ function CouponBox({ coupon }) {
   if (coupon.isValid) {
     return (
       <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm text-emerald-300">
+        <p className="flex items-center gap-2 text-sm text-emerald-700">
           <Check className="size-4" aria-hidden="true" />
           <span className="font-mono font-semibold">{coupon.code}</span> applied
         </p>
-        <button type="button" onClick={coupon.remove} className="flex size-9 items-center justify-center rounded-lg text-emerald-300 hover:bg-emerald-500/10" aria-label="Remove coupon">
+        <button type="button" onClick={coupon.remove} className="flex size-9 items-center justify-center rounded-lg text-emerald-700 hover:bg-emerald-500/10" aria-label="Remove coupon">
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
