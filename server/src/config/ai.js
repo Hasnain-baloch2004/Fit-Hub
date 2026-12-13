@@ -27,7 +27,8 @@ export const aiConfig = {
       visionModels: list(process.env.GEMINI_VISION_MODEL || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'),
     },
     groq: {
-      apiKey: process.env.GROQ_API_KEY || '',
+      /** Several keys may be given (comma-separated); exhausted keys are rested and skipped. */
+      apiKeys: list(process.env.GROQ_API_KEY),
       textModels: list(process.env.GROQ_MODEL || 'openai/gpt-oss-120b'),
       visionModels: list(process.env.GROQ_VISION_MODEL || ''),
     },
