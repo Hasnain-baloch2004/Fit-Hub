@@ -10,6 +10,7 @@ import { connectDB } from '../config/db.js';
 import { env } from '../config/env.js';
 import { AIConversation } from '../models/AIConversation.js';
 import { AIUsageLog } from '../models/AIUsageLog.js';
+import { BodyAnalysis } from '../models/BodyAnalysis.js';
 import { BodyProgress } from '../models/BodyProgress.js';
 import { Booking } from '../models/Booking.js';
 import { Coupon } from '../models/Coupon.js';
@@ -44,7 +45,7 @@ async function resetDatabase() {
   const models = [
     User, Gym, Trainer, Seller, Product, Plan, Subscription, Order, Booking, Review, Coupon,
     // AI Fitness Coach
-    FitnessProfile, DietPlan, WorkoutPlan, FoodLog, BodyProgress, AIConversation, DailyCheckin, AIUsageLog,
+    FitnessProfile, DietPlan, WorkoutPlan, FoodLog, BodyProgress, BodyAnalysis, AIConversation, DailyCheckin, AIUsageLog,
   ];
   await Promise.all(models.map((model) => model.deleteMany({})));
   await Promise.all(models.map((model) => model.syncIndexes()));

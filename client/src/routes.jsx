@@ -74,6 +74,7 @@ export const router = createBrowserRouter([
               { path: 'coach/workouts', element: page(() => import('./pages/coach/WorkoutPlanPage')) },
               { path: 'coach/nutrition', element: page(() => import('./pages/coach/NutritionPage')) },
               { path: 'coach/progress', element: page(() => import('./pages/coach/ProgressPage')) },
+              { path: 'coach/body-analysis', element: page(() => import('./pages/coach/BodyAnalysisPage')) },
               { path: 'coach/checkins', element: page(() => import('./pages/coach/CheckinsPage')) },
               { path: 'coach/reports', element: page(() => import('./pages/coach/ReportsPage')) },
               { path: 'profile', element: page(ProfilePage) },
